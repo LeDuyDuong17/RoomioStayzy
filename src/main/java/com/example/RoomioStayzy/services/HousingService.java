@@ -46,15 +46,15 @@ public class HousingService {
     }
 
     // Tìm kiếm Housing dựa trên tên (có thể mở rộng thêm tiêu chí)
-    public List<Housing> searchHousings(String name, String status) {
-        if (name != null && status != null) {
-            return housingRepository.findByNameContainingIgnoreCaseAndStatus(name, Housing.Status.valueOf(status));
-        } else if (name != null) {
-            return housingRepository.findByNameContainingIgnoreCase(name);
-        } else if (status != null) {
-            return housingRepository.findByStatus(Housing.Status.valueOf(status));
-        } else {
-            return getAllHousings();
-        }
-    }
+//    public List<Housing> searchHousings(String name, String status) {
+//        if (name != null && status != null) {
+//            return housingRepository.findByNameContainingIgnoreCaseAndStatus(name, Housing.Status.valueOf(status));
+//        } else if (name != null) {
+//            return housingRepository.findByNameContainingIgnoreCase(name);
+//        } else if (status != null) {
+//            return housingRepository.findByStatus(Housing.Status.valueOf(status));
+//        } else {
+//            return getAllHousings();
+//        }
+//    }
 }

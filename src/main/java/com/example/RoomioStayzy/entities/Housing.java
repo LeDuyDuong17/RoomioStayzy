@@ -30,6 +30,8 @@ public class Housing {
     @Column(nullable = false, length = 15)
     private String contactPhone;
 
+    @Column(nullable = false)
+    private Double price;  // Thêm trường giá vào đây
     @Column(length = 255)
     private String acceptableVehicles;
 
