@@ -1,8 +1,15 @@
 package com.example.RoomioStayzy.services;
 
+import com.example.RoomioStayzy.entities.Facility;
 import com.example.RoomioStayzy.entities.Housing;
+import com.example.RoomioStayzy.entities.User;
+import com.example.RoomioStayzy.repositories.FacilityRepository;
 import com.example.RoomioStayzy.repositories.HousingRepository;
+import com.example.RoomioStayzy.repositories.UserRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -10,10 +17,16 @@ import java.util.Optional;
 @Service
 public class HousingService {
 
+    private static final Logger log = LoggerFactory.getLogger(HousingService.class);
     private final HousingRepository housingRepository;
+    private final FacilityRepository facilityRepository;
+    private  final UserRepository userRepository;
 
-    public HousingService(HousingRepository housingRepository) {
+
+    public HousingService(HousingRepository housingRepository, FacilityRepository facilityRepository, UserRepository userRepository) {
         this.housingRepository = housingRepository;
+        this.facilityRepository = facilityRepository;
+        this.userRepository = userRepository;
     }
 
     // Lấy tất cả các Housing
@@ -31,18 +44,22 @@ public class HousingService {
         }
     }
 
-    // Thêm hoặc cập nhật Housing
-    public Housing saveOrUpdateHousing(Housing housing) {
-        return housingRepository.save(housing);
-    }
-
-    // Xóa Housing theo ID
-    public void deleteHousing(Long id) {
-        if (housingRepository.existsById(id)) {
-            housingRepository.deleteById(id);
-        } else {
-            throw new RuntimeException("Cannot delete Housing. ID not found: " + id);
+    @Transactional
+    public void addHousingAndFacilities(Housing housing) {
+        User user = userRepository.findById(1L)
+                .orElseThrow(() -> new RuntimeException("User not found with ID 1"));
+        housing.setOwner(user);
+        log.debug(String.valueOf(housing.getFacilities().size()));
+        for (Facility facility : housing.getFacilities()) {
+            facility.setHousing(housing);
         }
+        housingRepository.save(housing);
+    }
+    public void updateHousing(Housing housing){
+        housingRepository.save(housing);
+    }
+    public void deleteHousing(Long id){
+        housingRepository.deleteById(id);
     }
 
     // Tìm kiếm Housing dựa trên tên (có thể mở rộng thêm tiêu chí)
