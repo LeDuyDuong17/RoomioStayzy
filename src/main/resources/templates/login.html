@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home Page</title>
-    <link rel="stylesheet" href="./css/footer.css">
-    <link rel="stylesheet" href="./css/header.css">
-    <link rel="stylesheet" href="./css/login.css">
+    <link rel="stylesheet" th:href="@{/css/login.css}" />
+    <link rel="stylesheet" th:href="@{/css/header.css}" />
+    <link rel="stylesheet" th:href="@{/css/footer.css}" />
 </head>
 <body>
-<div id="header-placeholder"></div>
+<!-- Include Header Fragment -->
+<div th:replace="fragments/header :: header"></div>
 <main>
     <!-- Login Form -->
     <div class="login-form" id="login-form">
@@ -46,19 +47,11 @@
         </form>
     </div>
 </main>
-<div id="footer-placeholder"></div>
+
+<!-- Include Footer Fragment -->
+<div th:replace="fragments/footer :: footer"></div>
 
 <script>
-    fetch('/components/header.html')
-      .then(response => response.text())
-      .then(data => document.getElementById('header-placeholder').innerHTML = data)
-      .catch(error => console.error("Error loading header:", error));
-
-    fetch('/components/footer.html')
-      .then(response => response.text())
-      .then(data => document.getElementById('footer-placeholder').innerHTML = data)
-      .catch(error => console.error("Error loading footer:", error));
-
     // Script to toggle between login and signup forms
     document.getElementById('show-signup').addEventListener('click', function() {
       document.getElementById('login-form').style.display = 'none';
