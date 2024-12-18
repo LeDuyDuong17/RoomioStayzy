@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="./css/footer.css">
+    <link rel="stylesheet" href="./css/header.css">
+    <link rel="stylesheet" href="./css/login.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+<main>
+    <!-- Login Form -->
+    <div class="login-form" id="login-form">
+        <h1>Đăng nhập</h1>
+        <h2>Hãy đăng nhập vào RoomioStazy nào</h2>
+        <form>
+            <div class="form-group">
+                <input type="text" placeholder="Họ và tên" required>
+            </div>
+            <div class="form-group">
+                <input type="password" placeholder="Mật khẩu" required>
+            </div>
+            <button type="submit">Đăng nhập</button>
+            <a id="show-signup">Bạn chưa có tài khoản?</a>
+        </form>
+    </div>
+
+    <!-- Signup Form -->
+    <div class="login-form" id="signup-form" style="display: none;">
+        <h1>Đăng ký</h1>
+        <h2>Tạo tài khoản mới tại RoomioStazy</h2>
+        <form>
+            <div class="form-group">
+                <input type="text" placeholder="Họ và tên" required>
+            </div>
+            <div class="form-group">
+                <input type="password" placeholder="Mật khẩu" required>
+            </div>
+            <div class="form-group">
+                <input type="password" placeholder="Nhập lại mật khẩu" required>
+            </div>
+            <button type="submit">Đăng ký</button>
+            <a id="show-login">Đã có tài khoản? Đăng nhập</a>
+        </form>
+    </div>
+</main>
+<div id="footer-placeholder"></div>
+
+<script>
+    fetch('/components/header.html')
+      .then(response => response.text())
+      .then(data => document.getElementById('header-placeholder').innerHTML = data)
+      .catch(error => console.error("Error loading header:", error));
+
+    fetch('/components/footer.html')
+      .then(response => response.text())
+      .then(data => document.getElementById('footer-placeholder').innerHTML = data)
+      .catch(error => console.error("Error loading footer:", error));
+
+    // Script to toggle between login and signup forms
+    document.getElementById('show-signup').addEventListener('click', function() {
+      document.getElementById('login-form').style.display = 'none';
+      document.getElementById('signup-form').style.display = 'block';
+    });
+
+    document.getElementById('show-login').addEventListener('click', function() {
+      document.getElementById('signup-form').style.display = 'none';
+      document.getElementById('login-form').style.display = 'block';
+    });
+</script>
+</body>
+</html>
