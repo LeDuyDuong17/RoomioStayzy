@@ -10,7 +10,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .authorizeHttpRequests(auth -> auth.anyRequest().permitAll()) // Allow all requests
+                .authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
                 .csrf().disable() // Disable CSRF protection
                 .formLogin().disable() // Disable form-based login
                 .httpBasic().disable(); // Disable basic HTTP authentication

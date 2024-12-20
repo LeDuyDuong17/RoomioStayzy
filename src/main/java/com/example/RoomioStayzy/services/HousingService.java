@@ -19,22 +19,38 @@ public class HousingService {
 
     private static final Logger log = LoggerFactory.getLogger(HousingService.class);
     private final HousingRepository housingRepository;
-    private final FacilityRepository facilityRepository;
     private  final UserRepository userRepository;
 
 
     public HousingService(HousingRepository housingRepository, FacilityRepository facilityRepository, UserRepository userRepository) {
         this.housingRepository = housingRepository;
-        this.facilityRepository = facilityRepository;
         this.userRepository = userRepository;
     }
-
-    // Lấy tất cả các Housing
+    public Housing saveHousing(Housing housing) {
+        return housingRepository.save(housing);
+    }
     public List<Housing> getAllHousings() {
         return housingRepository.findAll();
     }
-
-    // Lấy Housing theo ID
+    public List<Housing> getHousingsByCriteria(String address, Housing.Status status, Housing.HouseType houseType) {
+        if (address != null && status != null && houseType != null) {
+            return housingRepository.findByAddressContainingAndStatusAndHouseType(address, status, houseType);
+        } else if (address != null && status != null) {
+            return housingRepository.findByAddressContainingAndStatus(address, status);
+        } else if (address != null && houseType != null) {
+            return housingRepository.findByAddressContainingAndHouseType(address, houseType);
+        } else if (status != null && houseType != null) {
+            return housingRepository.findByStatusAndHouseType(status, houseType);
+        } else if (address != null) {
+            return housingRepository.findByAddressContaining(address);
+        } else if (status != null) {
+            return housingRepository.findByStatus(status);
+        } else if (houseType != null) {
+            return housingRepository.findByHouseType(houseType);
+        } else {
+            return housingRepository.findAll();
+        }
+    }
     public Housing getHousingById(Long id) {
         Optional<Housing> housing = housingRepository.findById(id);
         if (housing.isPresent()) {
@@ -42,6 +58,9 @@ public class HousingService {
         } else {
             throw new RuntimeException("Housing not found with ID: " + id);
         }
+    }
+    public List<Housing> getHousingsByStatus(Housing.Status status) {
+        return housingRepository.findByStatus(status);
     }
 
     @Transactional
@@ -62,16 +81,4 @@ public class HousingService {
         housingRepository.deleteById(id);
     }
 
-    // Tìm kiếm Housing dựa trên tên (có thể mở rộng thêm tiêu chí)
-//    public List<Housing> searchHousings(String name, String status) {
-//        if (name != null && status != null) {
-//            return housingRepository.findByNameContainingIgnoreCaseAndStatus(name, Housing.Status.valueOf(status));
-//        } else if (name != null) {
-//            return housingRepository.findByNameContainingIgnoreCase(name);
-//        } else if (status != null) {
-//            return housingRepository.findByStatus(Housing.Status.valueOf(status));
-//        } else {
-//            return getAllHousings();
-//        }
-//    }
 }

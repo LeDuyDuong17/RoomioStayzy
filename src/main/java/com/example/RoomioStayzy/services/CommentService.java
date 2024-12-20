@@ -5,6 +5,7 @@ import com.example.RoomioStayzy.repositories.CommentRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CommentService {
@@ -15,32 +16,26 @@ public class CommentService {
         this.commentRepository = commentRepository;
     }
 
+    // Save a new comment
+    public Comment saveComment(Comment comment) {
+        return commentRepository.save(comment);
+    }
+
+    // Get all comments
     public List<Comment> getAllComments() {
         return commentRepository.findAll();
     }
 
-    public Comment getCommentById(Long id) {
-        return commentRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Comment not found with ID: " + id));
+    // Get a comment by ID
+    public Optional<Comment> getCommentById(Long id) {
+        return commentRepository.findById(id);
     }
-
     public List<Comment> getCommentsByHousingId(Long housingId) {
         return commentRepository.findByHousingId(housingId);
     }
 
-    public List<Comment> getCommentsByStudentId(Long studentId) {
-        return commentRepository.findByStudentId(studentId);
-    }
-
-    public Comment saveOrUpdateComment(Comment comment) {
-        return commentRepository.save(comment);
-    }
-
+    // Delete a comment by ID
     public void deleteComment(Long id) {
-        if (commentRepository.existsById(id)) {
-            commentRepository.deleteById(id);
-        } else {
-            throw new RuntimeException("Cannot delete comment. ID not found: " + id);
-        }
+        commentRepository.deleteById(id);
     }
 }

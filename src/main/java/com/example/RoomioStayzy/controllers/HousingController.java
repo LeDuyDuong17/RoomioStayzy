@@ -6,28 +6,36 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.List;
+import java.util.UUID;
 
 @Controller
-@RequestMapping("/housing")
+@RequestMapping("/housing/")
 public class HousingController {
+
+    private static final String HOUSING_PATH = "user/housing/";
 
     @Autowired
     private HousingService housingService;
 
-    // 1. CREATE - Hiển thị form thêm Housing
-    @GetMapping("/add")
+    @GetMapping("add")
     public String showAddHousingForm(Model model) {
         model.addAttribute("housing", new Housing());
-        return "housing/add"; // Trả về trang thêm Housing (add.html)
+        return HOUSING_PATH + "add";
     }
-
-    @PostMapping("/add")
-    public String addHousing(@ModelAttribute Housing housing, Model model) {
+    @PostMapping("add")
+    public String addHousing(@ModelAttribute Housing housing, Model model, @RequestParam("image") MultipartFile image) {
         try {
             if (housing.getFacilities() != null) {
                 housing.getFacilities().removeIf(facility -> facility.getName() == null || facility.getName().isEmpty());
+            }
+            if (!image.isEmpty()) {
+                String imagePath = saveImage(image);
+                housing.setImage_url(imagePath);
             }
             housingService.addHousingAndFacilities(housing);
             model.addAttribute("message", "Housing and Facilities added successfully!");
@@ -37,16 +45,20 @@ public class HousingController {
             return "error";
         }
     }
-
-    // 2. READ - Hiển thị danh sách tất cả Housing
     @GetMapping("/list")
-    public String listHousings(Model model) {
-        List<Housing> housings = housingService.getAllHousings();
+    public String listHousings(
+            @RequestParam(value = "address", required = false) String address,
+            @RequestParam(value = "status", required = false) Housing.Status status,
+            @RequestParam(value = "houseType", required = false) Housing.HouseType houseType,
+            Model model) {
+        List<Housing> housings = housingService.getHousingsByCriteria(address, status, houseType);
         model.addAttribute("housings", housings);
-        return "housing/list"; // Trả về trang danh sách Housing (list.html)
+        model.addAttribute("address", address);
+        model.addAttribute("status", status);
+        model.addAttribute("houseType", houseType);
+        return "housing/list";
     }
 
-    // 3. UPDATE - Hiển thị form chỉnh sửa Housing
     @GetMapping("/edit/{id}")
     public String showEditForm(@PathVariable Long id, Model model) {
         Housing housing = housingService.getHousingById(id);
@@ -55,9 +67,8 @@ public class HousingController {
             return "error";
         }
         model.addAttribute("housing", housing);
-        return "housing/edit"; // Trả về trang chỉnh sửa Housing (edit.html)
+        return "housing/edit";
     }
-
     @PostMapping("/edit")
     public String updateHousing(@ModelAttribute Housing housing, Model model) {
         try {
@@ -69,8 +80,6 @@ public class HousingController {
             return "error";
         }
     }
-
-    // 4. DELETE - Xóa Housing theo ID
     @GetMapping("/delete/{id}")
     public String deleteHousing(@PathVariable Long id, Model model) {
         try {
@@ -81,5 +90,16 @@ public class HousingController {
             model.addAttribute("message", "Error deleting Housing: " + e.getMessage());
             return "error";
         }
+    }
+    private String saveImage(MultipartFile image) throws IOException {
+        String uploadDir = System.getProperty("user.dir") + "/uploads/images/";
+        File uploadDirPath = new File(uploadDir);
+        if (!uploadDirPath.exists()) {
+            uploadDirPath.mkdirs();
+        }
+        String imageName = UUID.randomUUID() + "_" + image.getOriginalFilename();
+        File imageFile = new File(uploadDir + imageName);
+        image.transferTo(imageFile);
+        return "/images/" + imageName;
     }
 }

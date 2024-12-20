@@ -1,36 +1,28 @@
 package com.example.RoomioStayzy.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 
 @Entity
 @Table(name = "facilities")
-@Data
 public class Facility {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "housing_id", nullable = false)
-    private Housing housing;
-
-    @Column(nullable = false, length = 100)
     private String name;
 
-    @Column(nullable = false)
-    private Boolean available = true;
+    private String description;
 
-    @Column
-    private Double cost;
+    private Boolean available;
+    public  Facility(){}
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
+    public Facility(Long id, String name, String description, Boolean available) {
         this.id = id;
+        this.name = name;
+        this.description = description;
+        this.available = available;
     }
 
     public Housing getHousing() {
@@ -41,14 +33,6 @@ public class Facility {
         this.housing = housing;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
     public Boolean getAvailable() {
         return available;
     }
@@ -57,11 +41,32 @@ public class Facility {
         this.available = available;
     }
 
-    public Double getCost() {
-        return cost;
+    public String getDescription() {
+        return description;
     }
 
-    public void setCost(Double cost) {
-        this.cost = cost;
+    public void setDescription(String description) {
+        this.description = description;
     }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    @ManyToOne
+    @JoinColumn(name = "housing_id", nullable = false)
+    @JsonIgnore
+    private Housing housing;
 }
