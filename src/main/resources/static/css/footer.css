@@ -1,7 +1,7 @@
 .footer {
     display: flex;
     justify-content: space-between;
-    background-color: #e07a6f; /* Adjust to your preferred background color */
+    background-color: #e07a6f;
     color: white;
     padding: 20px;
     font-family: Arial, sans-serif;
