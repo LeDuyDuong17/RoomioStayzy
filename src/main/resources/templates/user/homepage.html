@@ -7,29 +7,143 @@
     <link rel="stylesheet" th:href="@{/css/header.css}" />
     <link rel="stylesheet" th:href="@{/css/footer.css}" />
     <link rel="stylesheet" th:href="@{/css/search_bar.css}" />
+    <link rel="stylesheet" th:href="@{/css/homepage.css}" />
 </head>
 <body>
 <!-- Include Header Fragment -->
 <div th:replace="fragments/header :: header"></div>
 <div th:replace="fragments/search_bar :: search_bar"></div>
 <main>
-
+    <div>
+        <div class="item-container">
+            <div class="card">
+                <div class="card-header">
+                    <span class="tag sale">SALE</span>
+                    <img src="/img/Img.png" alt="Room Image" class="card-image" />
+                </div>
+                <div class="card-body">
+                    <h3>Phòng Twin BedRoom (TWN)</h3>
+                    <p class="price">4,000,000 VND/ Tháng</p>
+                    <p>Dành cho từ 2 đến 4 người</p>
+                    <div class="info-icons">
+                        <div class="info-item">
+                            <div>
+                                <img src="/img/bed.svg" alt="Bed Icon">
+                                <span>2</span>
+                            </div>
+                            <span>Phòng ngủ</span>
+                        </div>
+                        <div class="info-item">
+                            <div>
+                                <img src="/img/toilet.svg" alt="WC Icon">
+                                <span>2</span>
+                            </div>
+                            <span>WC</span>
+                        </div>
+                        <div class="info-item">
+                            <div>
+                                <img src="/img/size.svg" alt="Size Icon">
+                                <span>20m²</span>
+                            </div>
+                            <span>Diện tích</span>
+                        </div>
+                        <div class="info-item">
+                            <div>
+                                <img src="/img/home.svg" alt="Furniture Icon">
+                                <span>Full</span>
+                            </div>
+                            <span>Nội thất</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <span class="tag sale">SALE</span>
+                    <img src="/img/Img.png" alt="Room Image" class="card-image" />
+                </div>
+                <div class="card-body">
+                    <h3>Phòng Twin BedRoom (TWN)</h3>
+                    <p class="price">4,000,000 VND/ Tháng</p>
+                    <p>Dành cho từ 2 đến 4 người</p>
+                    <div class="info-icons">
+                        <div class="info-item">
+                            <div>
+                                <img src="/img/bed.svg" alt="Bed Icon">
+                                <span>2</span>
+                            </div>
+                            <span>Phòng ngủ</span>
+                        </div>
+                        <div class="info-item">
+                            <div>
+                                <img src="/img/toilet.svg" alt="WC Icon">
+                                <span>2</span>
+                            </div>
+                            <span>WC</span>
+                        </div>
+                        <div class="info-item">
+                            <div>
+                                <img src="/img/size.svg" alt="Size Icon">
+                                <span>20m²</span>
+                            </div>
+                            <span>Diện tích</span>
+                        </div>
+                        <div class="info-item">
+                            <div>
+                                <img src="/img/home.svg" alt="Furniture Icon">
+                                <span>Full</span>
+                            </div>
+                            <span>Nội thất</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <span class="tag sale">SALE</span>
+                    <img src="/img/Img.png" alt="Room Image" class="card-image" />
+                </div>
+                <div class="card-body">
+                    <h3>Phòng Twin BedRoom (TWN)</h3>
+                    <p class="price">4,000,000 VND/ Tháng</p>
+                    <p>Dành cho từ 2 đến 4 người</p>
+                    <div class="info-icons">
+                        <div class="info-item">
+                            <div>
+                                <img src="/img/bed.svg" alt="Bed Icon">
+                                <span>2</span>
+                            </div>
+                            <span>Phòng ngủ</span>
+                        </div>
+                        <div class="info-item">
+                            <div>
+                                <img src="/img/toilet.svg" alt="WC Icon">
+                                <span>2</span>
+                            </div>
+                            <span>WC</span>
+                        </div>
+                        <div class="info-item">
+                            <div>
+                                <img src="/img/size.svg" alt="Size Icon">
+                                <span>20m²</span>
+                            </div>
+                            <span>Diện tích</span>
+                        </div>
+                        <div class="info-item">
+                            <div>
+                                <img src="/img/home.svg" alt="Furniture Icon">
+                                <span>Full</span>
+                            </div>
+                            <span>Nội thất</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </main>
 
 <!-- Include Footer Fragment -->
 <div th:replace="fragments/footer :: footer"></div>
-
-<script>
-    // Script to toggle between login and signup forms
-    document.getElementById('show-signup').addEventListener('click', function() {
-      document.getElementById('login-form').style.display = 'none';
-      document.getElementById('signup-form').style.display = 'block';
-    });
-
-    document.getElementById('show-login').addEventListener('click', function() {
-      document.getElementById('signup-form').style.display = 'none';
-      document.getElementById('login-form').style.display = 'block';
-    });
-</script>
 </body>
 </html>
