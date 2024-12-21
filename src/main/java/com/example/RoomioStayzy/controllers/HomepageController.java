@@ -9,4 +9,8 @@ public class HomepageController {
     public String home() {
         return "user/homepage";
     }
+    @GetMapping("/owner")
+    public String owner() {
+        return "user/owner_detail";
+    }
 }
