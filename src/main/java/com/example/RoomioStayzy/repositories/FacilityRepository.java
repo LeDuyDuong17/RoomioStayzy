@@ -10,7 +10,6 @@ public interface FacilityRepository extends JpaRepository<Facility, Long> {
 
     List<Facility> findByHousing(Housing housing);
     List<Facility> findByAvailable(Boolean available);
-    List<Facility> findByCostBetween(Double minCost, Double maxCost);
     List<Facility> findByHousingAndAvailable(Housing housing, Boolean available);
     List<Facility> findByNameContainingIgnoreCase(String name);
 }

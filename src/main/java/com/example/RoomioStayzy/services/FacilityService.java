@@ -6,6 +6,7 @@ import com.example.RoomioStayzy.repositories.FacilityRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class FacilityService {
@@ -15,26 +16,21 @@ public class FacilityService {
     public FacilityService(FacilityRepository facilityRepository) {
         this.facilityRepository = facilityRepository;
     }
-
+    public List<Facility> getAllFacilities() {
+        return facilityRepository.findAll();
+    }
     public List<Facility> getFacilitiesByHousing(Housing housing) {
         return facilityRepository.findByHousing(housing);
     }
 
-    public List<Facility> searchFacilities(String name, Boolean available, Double minCost, Double maxCost) {
-        if (minCost != null && maxCost != null) {
-            return facilityRepository.findByCostBetween(minCost, maxCost);
-        } else if (name != null) {
-            return facilityRepository.findByNameContainingIgnoreCase(name);
-        } else if (available != null) {
-            return facilityRepository.findByAvailable(available);
-        }
-        return facilityRepository.findAll();
+    public Facility getFacilityById(Long id) {
+        Optional<Facility> facility = facilityRepository.findById(id);
+        return facility.orElse(null);
     }
 
     public Facility saveFacility(Facility facility) {
         return facilityRepository.save(facility);
     }
-
     public void deleteFacility(Long id) {
         facilityRepository.deleteById(id);
     }
