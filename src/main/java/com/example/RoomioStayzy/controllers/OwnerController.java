@@ -12,4 +12,8 @@ public class OwnerController {
     public String home(){
         return "owner/index";
     }
+    @GetMapping("/detail")
+        public String owner() {
+        return "owner/owner_detail";
+    }
 }

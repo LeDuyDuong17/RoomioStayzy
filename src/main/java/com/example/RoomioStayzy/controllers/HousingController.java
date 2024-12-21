@@ -14,10 +14,10 @@ import java.util.List;
 import java.util.UUID;
 
 @Controller
-@RequestMapping("/housing/")
+@RequestMapping("/house/")
 public class HousingController {
 
-    private static final String HOUSING_PATH = "user/housing/";
+    private static final String HOUSING_PATH = "house/";
 
     @Autowired
     private HousingService housingService;
@@ -39,7 +39,7 @@ public class HousingController {
             }
             housingService.addHousingAndFacilities(housing);
             model.addAttribute("message", "Housing and Facilities added successfully!");
-            return "redirect:/housing/list";
+            return "redirect:/house/list";
         } catch (Exception e) {
             model.addAttribute("message", "Error adding Housing or Facilities: " + e.getMessage());
             return "error";
@@ -56,7 +56,7 @@ public class HousingController {
         model.addAttribute("address", address);
         model.addAttribute("status", status);
         model.addAttribute("houseType", houseType);
-        return "housing/list";
+        return "house/list";
     }
 
     @GetMapping("/edit/{id}")
@@ -67,14 +67,14 @@ public class HousingController {
             return "error";
         }
         model.addAttribute("housing", housing);
-        return "housing/edit";
+        return "house/edit";
     }
     @PostMapping("/edit")
     public String updateHousing(@ModelAttribute Housing housing, Model model) {
         try {
             housingService.updateHousing(housing);
             model.addAttribute("message", "Housing updated successfully!");
-            return "redirect:/housing/list";
+            return "redirect:/house/list";
         } catch (Exception e) {
             model.addAttribute("message", "Error updating Housing: " + e.getMessage());
             return "error";
@@ -85,7 +85,7 @@ public class HousingController {
         try {
             housingService.deleteHousing(id);
             model.addAttribute("message", "Housing deleted successfully!");
-            return "redirect:/housing/list";
+            return "redirect:/house/list";
         } catch (Exception e) {
             model.addAttribute("message", "Error deleting Housing: " + e.getMessage());
             return "error";
