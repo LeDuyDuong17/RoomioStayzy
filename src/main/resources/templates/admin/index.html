@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        /* Basic CSS for Admin Layout */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #444;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            margin: 0 10px;
+            background-color: #555;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            background-color: #666;
+        }
+
+        .main-content {
+            display: flex;
+            padding: 20px;
+            justify-content: space-between;
+        }
+
+        .sidebar {
+            width: 25%;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .content {
+            width: 70%;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Header -->
+<header>
+    <h1>Admin Dashboard</h1>
+</header>
+
+<!-- Navigation Bar -->
+<nav>
+    <a href="#">Dashboard</a>
+    <a href="#">Manage Users</a>
+    <a href="#">Settings</a>
+    <form action="/logout" method="post">
+        <button type="submit">Logout</button>
+    </form>
+</nav>
+
+<!-- Main Content -->
+<div class="main-content">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h3>Admin Menu</h3>
+        <ul>
+            <li><a href="#">Overview</a></li>
+            <li><a href="#">User Management</a></li>
+            <li><a href="#">Reports</a></li>
+            <li><a href="#">Site Settings</a></li>
+        </ul>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content">
+        <h2>Welcome to the Admin Dashboard</h2>
+        <p>Use this section to manage users, view reports, and adjust site settings.</p>
+        <!-- Add more content as needed -->
+
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2024 Admin Dashboard. All Rights Reserved.</p>
+</footer>
+
+</body>
+
+</html>

@@ -25,7 +25,7 @@ public class HousingApi {
             List<Housing> housings = housingService.getHousingsByStatus(housingStatus);
             return new ResponseEntity<>(housings, HttpStatus.OK);
         } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(null); // Invalid status
+            return ResponseEntity.badRequest().body(null);
         }
     }
 

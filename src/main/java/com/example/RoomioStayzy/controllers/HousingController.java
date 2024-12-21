@@ -92,7 +92,7 @@ public class HousingController {
         }
     }
     private String saveImage(MultipartFile image) throws IOException {
-        String uploadDir = System.getProperty("user.dir") + "/uploads/images/";
+        String uploadDir = System.getProperty("user.dir") + "src/main/resources/static/uploads/images/";
         File uploadDirPath = new File(uploadDir);
         if (!uploadDirPath.exists()) {
             uploadDirPath.mkdirs();
