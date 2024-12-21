@@ -8,6 +8,7 @@
     <link rel="stylesheet" th:href="@{/css/footer.css}" />
     <link rel="stylesheet" th:href="@{/css/search_bar.css}" />
     <link rel="stylesheet" th:href="@{/css/homepage.css}" />
+    <link rel="stylesheet" th:href="@{/css/service.css}" />
 </head>
 <body>
 <!-- Include Header Fragment -->
@@ -15,6 +16,10 @@
 <div th:replace="fragments/search_bar :: search_bar"></div>
 <main>
     <div>
+        <div class="main-title">
+            <h1>Khám Phá Phòng Nổi Bật Hằng Ngày</h1>
+            <p>Chúng tôi sẽ luôn dành những điều tốt nhất cho bạn</p>
+        </div>
         <div class="item-container">
             <div class="card">
                 <div class="card-header">
@@ -140,6 +145,12 @@
                 </div>
             </div>
         </div>
+        <div class="main-title">
+            <h1>Dịch vụ chúng tôi có gì ?</h1>
+            <p>Bạn có muốn biết rằng dịch vụ ở RoomioStayzy có những gì không?</p>
+            <p>Sẽ thú vị lắm</p>
+        </div>
+        <div th:replace="fragments/service :: service"></div>
     </div>
 </main>
 

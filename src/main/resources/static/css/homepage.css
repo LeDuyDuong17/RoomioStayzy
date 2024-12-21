@@ -1,11 +1,14 @@
 .item-container{
 
 }
+.main-title{
+    text-align:center;
+}
 .item-container {
     display: flex;
-    flex-wrap: wrap; /* Wrap cards to the next row if necessary */
-    gap: 20px; /* Add spacing between cards */
-    justify-content: space-between; /* Evenly distribute space between cards */
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
     padding: 20px;
     margin-left: 50px;
     margin-right: 50px;
@@ -20,7 +23,7 @@
     font-family: 'Arial', sans-serif;
     background-color: #fff;
     margin: 10px;
-    flex: 1 1 calc(30% - 30px); /* Each card takes 1/3 of the width with spacing adjustment */
+    flex: 1 1 calc(30% - 30px);
     max-width: calc(30% - 30px);
     box-sizing: border-box;
 }
@@ -80,9 +83,9 @@
 
 .info-item {
     display: flex;
-    flex-direction: column; /* Stack icon and text vertically */
-    align-items: center; /* Center align items horizontally */
-    justify-content: center; /* Center align items vertically */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     font-size: 14px;
     color: #757575;
     text-align: center;
@@ -90,12 +93,12 @@
 
 .info-item div {
     display: flex;
-    align-items: center; /* Vertically center icon and number */
-    gap: 5px; /* Add spacing between icon and number */
+    align-items: center;
+    gap: 5px;
 }
 
 .info-item img {
-    width: 24px; /* Adjust icon size if needed */
+    width: 24px;
     height: 24px;
 }
 
@@ -105,7 +108,7 @@
 }
 
 .info-item span:last-child {
-    margin-top: 5px; /* Space between the icon-number pair and label */
+    margin-top: 5px;
     font-size: 12px;
     color: #757575;
 }
