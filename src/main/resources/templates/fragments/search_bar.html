@@ -1,0 +1,21 @@
+<div th:fragment="search_bar" class="search-container">
+    <div class="search-box">
+        <!-- Room Code Input -->
+        <input type="text" placeholder="Nhập mã phòng" />
+
+        <!-- Area Select -->
+        <select>
+            <option value="">Khu Vực</option>
+            <option value="hanoi">Hà Nội</option>
+            <option value="hcm">Hồ Chí Minh</option>
+            <option value="danang">Đà Nẵng</option>
+        </select>
+
+        <!-- Search Button -->
+        <button type="button">
+            <img th:src="@{/img/search_icon.svg}"  alt="Search Icon" width="24" height="24" style="margin-right: 8px;">
+            Tìm Kiếm
+        </button>
+
+    </div>
+</div>
