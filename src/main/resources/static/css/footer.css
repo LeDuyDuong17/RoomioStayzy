@@ -1,16 +1,8 @@
-
-
-
 .footer {
-    position: fixed;
-    display : flex;
+    display: flex;
     justify-content: space-between;
     background-color: #e07a6f;
     color: white;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    z-index: 10;
     padding: 20px;
     font-family: Arial, sans-serif;
   }

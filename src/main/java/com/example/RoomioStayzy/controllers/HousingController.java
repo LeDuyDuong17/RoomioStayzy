@@ -39,8 +39,9 @@ public class HousingController {
             }
             housingService.addHousingAndFacilities(housing);
             model.addAttribute("message", "Housing and Facilities added successfully!");
-            return "redirect:/house/list";
+            return "redirect:/owner";
         } catch (Exception e) {
+            System.out.println(e.getMessage());
             model.addAttribute("message", "Error adding Housing or Facilities: " + e.getMessage());
             return "error";
         }
@@ -92,14 +93,15 @@ public class HousingController {
         }
     }
     private String saveImage(MultipartFile image) throws IOException {
-        String uploadDir = System.getProperty("user.dir") + "src/main/resources/static/uploads/images/";
+        String uploadDir = System.getProperty("user.dir") + "/uploads/images/";
         File uploadDirPath = new File(uploadDir);
         if (!uploadDirPath.exists()) {
-            uploadDirPath.mkdirs();
+            uploadDirPath.mkdirs(); // Tạo thư mục nếu chưa tồn tại
         }
         String imageName = UUID.randomUUID() + "_" + image.getOriginalFilename();
         File imageFile = new File(uploadDir + imageName);
         image.transferTo(imageFile);
-        return "/images/" + imageName;
+        return "/uploads/images/" + imageName;
     }
+
 }

@@ -1,121 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard</title>
-    <style>
-        /* Basic CSS for Admin Layout */
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
-        }
-
-        header {
-            background-color: #333;
-            color: white;
-            padding: 10px 20px;
-            text-align: center;
-        }
-
-        nav {
-            background-color: #444;
-            padding: 10px;
-            text-align: center;
-        }
-
-        nav a {
-            color: white;
-            padding: 10px 20px;
-            text-decoration: none;
-            margin: 0 10px;
-            background-color: #555;
-            border-radius: 5px;
-        }
-
-        nav a:hover {
-            background-color: #666;
-        }
-
-        .main-content {
-            display: flex;
-            padding: 20px;
-            justify-content: space-between;
-        }
-
-        .sidebar {
-            width: 25%;
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 8px;
-        }
-
-        .content {
-            width: 70%;
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 8px;
-        }
-
-        footer {
-            background-color: #333;
-            color: white;
-            text-align: center;
-            padding: 10px;
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-        }
-    </style>
+    <title>Home Page</title>
+    <link rel="stylesheet" th:href="@{/css/header.css}" />
+    <link rel="stylesheet" th:href="@{/css/footer.css}" />
+    <link rel="stylesheet" th:href="@{/css/search_bar.css}" />
+    <link rel="stylesheet" th:href="@{/css/admin_index.css}" />
 </head>
-
 <body>
+    <div th:replace="~{fragments/header :: header}"></div>
+    <div th:replace="~{fragments/search_bar :: search_bar}"></div>
+    <main>
+        <div class="main-title">
+            <h1>Thông Tin Chủ Nhà</h1>
+        </div>
+        <div class="container">
+            <div class="cards-grid">
+                <div th:each="house : ${housingList}" class="card" th:data-id="${house.id}">
+                    <img th:src="@{${house.image_url}}" alt="Image of ${house.name}">
+                    <h3 th:text="${house.owner.username}">Nguyễn Sông Hương</h3>
+                    <p><strong>Số điện thoại:</strong> <span th:text="${house.owner.phone}">0912482277</span></p>
+                    <p><strong>Email:</strong> <span th:text="${house.owner.email}">huongs21@uef.edu.vn</span></p>
+                    <p><strong>Số lượng phòng:</strong> <span th:text="${house.facilities[0].getDescription()}">2</span></p>
+                    <p><strong>Phòng:</strong> <span th:text="${house.facilities[1].getDescription()}">Twin Bedroom (TWN)</span></p>
+                    <p class="status"><strong>Tình trạng:</strong> <span th:text="${#strings.toString(house.status)}">Đang cập nhật</span></p>
+                    <p><strong>Ngày đặt:</strong> <span th:text="${house.createdAt}">8/12/2024</span></p>
+                    <div class="buttons">
+                        <button class="approve" onclick="updateStatus(this, 'APPROVED')">Phê duyệt</button>
+                        <button class="reject" onclick="updateStatus(this, 'REJECTED')">Từ chối</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div th:replace="~{fragments/footer :: footer}"></div>
 
-<!-- Header -->
-<header>
-    <h1>Admin Dashboard</h1>
-</header>
+<script>
+    async function updateStatus(button, newStatus) {
+         const card = button.closest('.card');
+         const housingId = card.dataset.id;
+         button.disabled = true;
+         button.textContent = "Đang cập nhật...";
+         try {
+             const response = await fetch(`/api/house/${housingId}/status?status=${newStatus}`, {
+                 method: 'PUT',
+                 headers: { 'Content-Type': 'application/json' },
+             });
 
-<!-- Navigation Bar -->
-<nav>
-    <a href="#">Dashboard</a>
-    <a href="#">Manage Users</a>
-    <a href="#">Settings</a>
-    <form action="/logout" method="post">
-        <button type="submit">Logout</button>
-    </form>
-</nav>
+             if (response.ok) {
+                 card.querySelector('.status span').innerText = newStatus;
+                 alert('Trạng thái đã được cập nhật!');
+             } else {
+                 throw new Error('Không thể cập nhật trạng thái. Vui lòng thử lại sau.');
+             }
+         } catch (error) {
+             alert(error.message);
+         } finally {
+             button.disabled = false; // Re-enable button
+             button.textContent = newStatus === 'APPROVED' ? 'Phê duyệt' : 'Từ chối'; // Reset button text
+         }
+    }
 
-<!-- Main Content -->
-<div class="main-content">
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <h3>Admin Menu</h3>
-        <ul>
-            <li><a href="#">Overview</a></li>
-            <li><a href="#">User Management</a></li>
-            <li><a href="#">Reports</a></li>
-            <li><a href="#">Site Settings</a></li>
-        </ul>
-    </div>
-
-    <!-- Content Area -->
-    <div class="content">
-        <h2>Welcome to the Admin Dashboard</h2>
-        <p>Use this section to manage users, view reports, and adjust site settings.</p>
-        <!-- Add more content as needed -->
-
-    </div>
-</div>
-
-<!-- Footer -->
-<footer>
-    <p>&copy; 2024 Admin Dashboard. All Rights Reserved.</p>
-</footer>
-
+</script>
 </body>
-
 </html>

@@ -13,6 +13,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -42,6 +44,21 @@ public class HousingService {
     public List<Housing> getAllHousings() {
         return housingRepository.findAll();
     }
+
+
+    public List<Housing> getAllHousingByOwner(){
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication != null && authentication.getPrincipal() instanceof UserDetails) {
+            String username = authentication.getName();
+            User owner = userRepository.findByUsername(username);
+            return housingRepository.findByOwnerId(owner.getId());
+        } else {
+            throw new RuntimeException("Authentication required");
+        }
+    }
+    public  List<Housing> getHousingsByStatus(Housing.Status status){
+        return housingRepository.findByStatusOrderByCreatedAtDesc(status);
+    }
     public List<Housing> getHousingsByCriteria(String address, Housing.Status status, Housing.HouseType houseType) {
         if (address != null && status != null && houseType != null) {
             return housingRepository.findByAddressContainingAndStatusAndHouseType(address, status, houseType);
@@ -54,7 +71,7 @@ public class HousingService {
         } else if (address != null) {
             return housingRepository.findByAddressContaining(address);
         } else if (status != null) {
-            return housingRepository.findByStatus(status);
+            return housingRepository.findByStatusOrderByCreatedAtDesc(status);
         } else if (houseType != null) {
             return housingRepository.findByHouseType(houseType);
         } else {
@@ -69,9 +86,7 @@ public class HousingService {
             throw new RuntimeException("Housing not found with ID: " + id);
         }
     }
-    public List<Housing> getHousingsByStatus(Housing.Status status) {
-        return housingRepository.findByStatus(status);
-    }
+
 
     @Transactional
     public void addHousingAndFacilities(Housing housing) {

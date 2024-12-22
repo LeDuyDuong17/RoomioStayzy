@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.text.DecimalFormat;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -30,14 +32,29 @@ public class Housing {
     @Column(nullable = false)
     private Double price;
 
-    @Column(length = 255)
-    private String acceptableVehicles;
 
     @Column(nullable = false)
-    private Double latitude;
+    private Double latitude = 0.0;
 
     @Column(nullable = false)
-    private Double longitude;
+    private Double longitude = 0.0;
+
+    @Column(nullable = false, updatable = false)
+    private LocalDateTime createdAt;
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    @PrePersist
+    public void prePersist() {
+        if (this.createdAt == null) {
+            this.createdAt = LocalDateTime.now();
+        }
+    }
 
     public HouseAction getHouseAction() {
         return houseAction;
@@ -118,15 +135,6 @@ public class Housing {
     public void setLatitude(Double latitude) {
         this.latitude = latitude;
     }
-
-    public String getAcceptableVehicles() {
-        return acceptableVehicles;
-    }
-
-    public void setAcceptableVehicles(String acceptableVehicles) {
-        this.acceptableVehicles = acceptableVehicles;
-    }
-
     public Double getPrice() {
         return price;
     }
@@ -208,14 +216,13 @@ public class Housing {
 
     public Housing() {}
 
-    public Housing(Long id, String name, String address, String description, String contactPhone, Double price, String acceptableVehicles, Double latitude, Double longitude, String closeTime, String image_url, HouseAction houseAction, Status status, User owner, List<Facility> facilities, List<Comment> comments, HouseType houseType) {
+    public Housing(Long id, String name, String address, String description, String contactPhone, Double price, Double latitude, Double longitude, String closeTime, String image_url, HouseAction houseAction, Status status, User owner, List<Facility> facilities, List<Comment> comments, HouseType houseType) {
         this.id = id;
         this.name = name;
         this.address = address;
         this.description = description;
         this.contactPhone = contactPhone;
         this.price = price;
-        this.acceptableVehicles = acceptableVehicles;
         this.latitude = latitude;
         this.longitude = longitude;
         this.closeTime = closeTime;
@@ -226,6 +233,12 @@ public class Housing {
         this.facilities = facilities;
         this.comments = comments;
         this.houseType = houseType;
+    }
+
+
+    public String getFormattedPrice() {
+        DecimalFormat formatter = new DecimalFormat("#,###");
+        return formatter.format(this.price) + " VND";
     }
     public enum Status {
         PENDING, APPROVED, DISAPPROVED
