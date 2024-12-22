@@ -1,6 +1,21 @@
-.item-container{
 
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
 }
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 80vh;
+}
+
+main {
+    flex: 1;
+    overflow-y: auto;
+}
+
 .main-title{
     text-align:center;
 }

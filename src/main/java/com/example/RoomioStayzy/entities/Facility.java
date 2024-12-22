@@ -65,8 +65,9 @@ public class Facility {
         this.id = id;
     }
 
-    @ManyToOne
+    @ManyToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE})
     @JoinColumn(name = "housing_id", nullable = false)
     @JsonIgnore
     private Housing housing;
+
 }

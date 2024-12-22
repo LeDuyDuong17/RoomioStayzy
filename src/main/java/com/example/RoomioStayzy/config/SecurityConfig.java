@@ -51,6 +51,7 @@ public class SecurityConfig {
                         .requestMatchers("/admin/**").hasAuthority("ADMIN")
                         .requestMatchers("/owner/**").hasAuthority("OWNER")
                         .requestMatchers("/student/**").hasAuthority("STUDENT")
+//                        .requestMatchers("/api/**").authenticated()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
