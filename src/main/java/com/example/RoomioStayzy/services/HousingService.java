@@ -8,9 +8,13 @@ import com.example.RoomioStayzy.repositories.HousingRepository;
 import com.example.RoomioStayzy.repositories.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -27,10 +31,33 @@ public class HousingService {
         this.userRepository = userRepository;
     }
     public Housing saveHousing(Housing housing) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication != null && authentication.getPrincipal() instanceof UserDetails) {
+            String username = authentication.getName();
+            User owner = userRepository.findByUsername(username);
+            housing.setOwner(owner);
+        } else {
+            throw new RuntimeException("Authentication required");
+        }
         return housingRepository.save(housing);
     }
     public List<Housing> getAllHousings() {
         return housingRepository.findAll();
+    }
+
+
+    public List<Housing> getAllHousingByOwner(){
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication != null && authentication.getPrincipal() instanceof UserDetails) {
+            String username = authentication.getName();
+            User owner = userRepository.findByUsername(username);
+            return housingRepository.findByOwnerId(owner.getId());
+        } else {
+            throw new RuntimeException("Authentication required");
+        }
+    }
+    public  List<Housing> getHousingsByStatus(Housing.Status status){
+        return housingRepository.findByStatusOrderByCreatedAtDesc(status);
     }
     public List<Housing> getHousingsByCriteria(String address, Housing.Status status, Housing.HouseType houseType) {
         if (address != null && status != null && houseType != null) {
@@ -44,7 +71,7 @@ public class HousingService {
         } else if (address != null) {
             return housingRepository.findByAddressContaining(address);
         } else if (status != null) {
-            return housingRepository.findByStatus(status);
+            return housingRepository.findByStatusOrderByCreatedAtDesc(status);
         } else if (houseType != null) {
             return housingRepository.findByHouseType(houseType);
         } else {
@@ -59,16 +86,18 @@ public class HousingService {
             throw new RuntimeException("Housing not found with ID: " + id);
         }
     }
-    public List<Housing> getHousingsByStatus(Housing.Status status) {
-        return housingRepository.findByStatus(status);
-    }
+
 
     @Transactional
     public void addHousingAndFacilities(Housing housing) {
-        User user = userRepository.findById(1L)
-                .orElseThrow(() -> new RuntimeException("User not found with ID 1"));
-        housing.setOwner(user);
-        log.debug(String.valueOf(housing.getFacilities().size()));
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication != null && authentication.getPrincipal() instanceof UserDetails) {
+            String username = authentication.getName();
+            User owner = userRepository.findByUsername(username);
+            housing.setOwner(owner);
+        } else {
+            throw new RuntimeException("Authentication required");
+        }
         for (Facility facility : housing.getFacilities()) {
             facility.setHousing(housing);
         }

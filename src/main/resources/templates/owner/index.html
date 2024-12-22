@@ -1,128 +1,202 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Owner Dashboard</title>
+    <title>Quản Lý Housing</title>
+
+    <link rel="stylesheet" th:href="@{/css/header.css}" />
+    <link rel="stylesheet" th:href="@{/css/footer.css}" />
+    <link rel="stylesheet" th:href="@{/css/owner_index.css}" />
     <style>
-        /* Basic CSS for the Owner Dashboard Layout */
+        /* General Styling */
         body {
             font-family: Arial, sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #f4f4f4;
+            background-color: #f9f9f9;
         }
 
-        header {
-            background-color: #333;
+        main.container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        .main-title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .main-title h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .main-title p {
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .add-housing {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .btn-add {
+            background: #007bff;
             color: white;
             padding: 10px 20px;
-            text-align: center;
-        }
-
-        nav {
-            background-color: #444;
-            padding: 10px;
-            text-align: center;
-        }
-
-        nav a {
-            color: white;
-            padding: 10px 20px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 5px;
             text-decoration: none;
-            margin: 0 10px;
-            background-color: #555;
+            transition: background 0.3s ease;
+        }
+
+        .btn-add:hover {
+            background: #0056b3;
+        }
+
+        .housing-table-container {
+            overflow-x: auto;
+        }
+
+        .housing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .housing-table th, .housing-table td {
+            padding: 15px;
+            border: 1px solid #ddd;
+        }
+
+        .housing-table th {
+            background: #007bff;
+            color: white;
+        }
+
+        .housing-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .btn-edit, .btn-delete {
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            margin: 0 5px;
+            display: inline-block;
+        }
+
+        .btn-edit {
+            background-color: #ffc107;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background-color: #e0a800;
+        }
+
+        .btn-delete {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background-color: #c82333;
+        }
+
+        /* Image Styling */
+        .housing-table img {
+            width: 100px; /* Set appropriate size */
+            height: auto;
             border-radius: 5px;
         }
 
-        nav a:hover {
-            background-color: #666;
-        }
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            .main-title h1 {
+                font-size: 1.8rem;
+            }
 
-        .main-content {
-            display: flex;
-            padding: 20px;
-            justify-content: space-between;
-        }
+            .btn-add {
+                font-size: 0.9rem;
+                padding: 8px 16px;
+            }
 
-        .sidebar {
-            width: 25%;
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 8px;
-        }
-
-        .content {
-            width: 70%;
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 8px;
-        }
-
-        footer {
-            background-color: #333;
-            color: white;
-            text-align: center;
-            padding: 10px;
-            position: fixed;
-            bottom: 0;
-            width: 100%;
+            .housing-table th, .housing-table td {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
         }
     </style>
 </head>
-
 <body>
+<!-- Include Header Fragment -->
+<div th:replace="fragments/header :: header"></div>
 
-<!-- Header -->
-<header>
-    <h1>Owner Dashboard</h1>
-</header>
-
-<!-- Navigation Bar -->
-<nav>
-    <a href="#">Overview</a>
-    <a href="#">Manage Properties</a>
-    <a href="#">Manage Users</a>
-    <a href="#">Reports</a>
-    <a href="#">Settings</a>
-    <form action="/logout" method="post">
-        <button type="submit">Logout</button>
-    </form>
-</nav>
-
-<!-- Main Content -->
-<div class="main-content">
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <h3>Owner Menu</h3>
-        <ul>
-            <li><a href="#">Overview</a></li>
-            <li><a href="#">Property Listings</a></li>
-            <li><a href="#">User Management</a></li>
-            <li><a href="#">Sales Reports</a></li>
-            <li><a href="#">Financials</a></li>
-        </ul>
+<main class="container">
+    <div class="main-title">
+        <h1>Quản Lý Các Phòng</h1>
     </div>
 
-    <!-- Content Area -->
-    <div class="content">
-        <h2>Welcome to the Owner Dashboard</h2>
-        <p>As an Owner, you have access to manage properties, view financial reports, and oversee user accounts.</p>
-        <!-- More specific content for the owner role goes here -->
-        <div>
-            <h3>Recent Activity</h3>
-            <p>View recent updates about your properties and users.</p>
-            <!-- Add more dynamic content or forms for property management -->
-        </div>
+    <!-- Add Housing Button -->
+    <div class="add-housing">
+        <a th:href="@{/house/add}" class="btn-add">+ Thêm Phòng</a>
     </div>
-</div>
 
-<!-- Footer -->
-<footer>
-    <p>&copy; 2024 Owner Dashboard. All Rights Reserved.</p>
-</footer>
+    <!-- Housing Management Table -->
+    <div class="housing-table-container">
+        <table class="housing-table">
+            <thead>
+            <tr>
+                <th>Hình Ảnh</th>
+                <th>Tên Phòng</th>
+                <th>Giá Thuê</th>
+                <th>Số Phòng Ngủ</th>
+                <th>Số WC</th>
+                <th>Diện Tích</th>
+                <th>Loại</th>
+                <th>Trạng thái</th>
+                <th></th>
+                <th>Hành Động</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="housing : ${housings}">
+                <!-- Display Image -->
+                <td>
+                    <img th:src="@{${housing.image_url}}" alt="Image of ${housing.name}">
+                </td>
+
+                <td th:text="${housing.name}">Phòng Twin BedRoom (TWN)</td>
+                <td th:text="${housing.getFormattedPrice()}">4,000,000 VND/ Tháng</td>
+                <td th:text="${housing.facilities[0].getDescription()}">2</td>
+                <td th:text="${housing.facilities[1].getDescription()}">2</td>
+                <td th:text="${housing.facilities[2].getDescription()}">20m²</td>
+                <td th:text="${#strings.toString(housing.houseType)}">House Type</td>
+                <td th:text="${#strings.toString(housing.status)}">House Type</td>
+                <td th:text="${#strings.toString(housing.houseAction)}">House Type</td>
+                <td>
+                    <a th:href="@{/owner/edit/{id}(id=${housing.id})}" class="btn-edit">Sửa</a>
+                    <a th:href="@{/owner/delete/{id}(id=${housing.id})}" class="btn-delete">Xóa</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<!-- Include Footer Fragment -->
+<div th:replace="fragments/footer :: footer"></div>
 
 </body>
-
 </html>

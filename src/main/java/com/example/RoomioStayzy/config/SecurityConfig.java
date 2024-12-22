@@ -48,23 +48,24 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable) // Bật lại nếu dùng form POST
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/login", "/register", "/css/**", "/img/**", "/js/**").permitAll()
-                        .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/owner/**").hasRole("OWNER")
-                        .requestMatchers("/student/**").hasRole("STUDENT")
+                        .requestMatchers("/admin/**").hasAuthority("ADMIN")
+                        .requestMatchers("/owner/**").hasAuthority("OWNER")
+                        .requestMatchers("/student/**").hasAuthority("STUDENT")
+//                        .requestMatchers("/api/**").authenticated()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
                         .loginPage("/login")
                         .successHandler((request, response, authentication) -> {
                             if (authentication.getAuthorities().stream()
-                                    .anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ROLE_ADMIN"))) {
+                                    .anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ADMIN"))) {
                                 response.sendRedirect("/admin");
                             } else if (authentication.getAuthorities().stream()
-                                    .anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ROLE_OWNER"))) {
+                                    .anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("OWNER"))) {
                                 response.sendRedirect("/owner");
                             } else if (authentication.getAuthorities().stream()
-                                    .anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ROLE_STUDENT"))) {
-                                response.sendRedirect("/student");
+                                    .anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("STUDENT"))) {
+                                response.sendRedirect("/home");
                             } else {
                                 response.sendRedirect("/home");
                             }
