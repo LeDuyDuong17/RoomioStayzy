@@ -30,13 +30,13 @@ public class RoomioStayzyApplication {
 	@Bean
 	public CommandLineRunner createAdminAccount() {
 		return args -> {
-			if (userRepository.findByUsername("admin") == null) {
+			if (userRepository.findByUsername("owner") == null) {
 				User admin = new User();
-				admin.setUsername("admin");
-				admin.setPassword(passwordEncoder.encode("admin"));
-				admin.setEmail("admin@example.com");
-				admin.setPhone("123456789");
-				admin.setRole(User.Role.ADMIN);
+				admin.setUsername("owner");
+				admin.setPassword(passwordEncoder.encode("owner"));
+				admin.setEmail("owner@example.com");
+				admin.setPhone("123456783");
+				admin.setRole(User.Role.OWNER);
 				userRepository.save(admin);
 				System.out.println("Admin account created!");
 			} else {
