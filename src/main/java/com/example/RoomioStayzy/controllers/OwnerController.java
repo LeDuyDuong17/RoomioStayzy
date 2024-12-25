@@ -24,4 +24,8 @@ public class OwnerController {
         public String owner() {
         return "owner/owner_detail";
     }
+    @GetMapping("/home")
+    public String homepage() {
+        return "owner/home";
+    }
 }
