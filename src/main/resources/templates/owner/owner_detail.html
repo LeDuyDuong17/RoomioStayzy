@@ -8,6 +8,7 @@
     <link rel="stylesheet" th:href="@{/css/footer.css}" />
     <link rel="stylesheet" th:href="@{/css/search_bar.css}" />
     <link rel="stylesheet" th:href="@{/css/owner_detail.css}" />
+    <link rel="stylesheet" href="./css/ehe.css" />
 </head>
 <body>
 <div th:replace="~{fragments/header :: header}"></div>
@@ -20,47 +21,203 @@
     </div>
     <div class="container">
         <div class="card">
-            <img src="https://via.placeholder.com/80" alt="Profile">
-            <h3>Nguyễn Sông Hương</h3>
-            <p><strong>Số điện thoại:</strong> 0912482277</p>
-            <p><strong>Email:</strong> huongs21@uef.edu.vn</p>
-            <p><strong>Số lượng phòng:</strong> 2</p>
-            <p><strong>Phòng:</strong> Twin Bedroom (TWN)</p>
-            <p class="status"><strong>Tình trạng:</strong> Đang cập nhật</p>
-            <p><strong>Ngày đặt:</strong> 8/12/2024</p>
-            <div class="buttons">
-                <button class="approve">Phê duyệt</button>
-                <button class="reject">Từ chối</button>
+            <div class="above-section">
+                <div class="col-3">
+                    <div class="profile-img">
+                        <img src="https://via.placeholder.com/80" alt="Profile">
+                    </div>
+                </div>
+                <div class="col-7">
+                    <span class="edit-icon">
+                        <img>
+                    </span>
+                    <div class="profile-name">
+                        <H1>Nguyễn Sông Hương</H1>
+                        <p>Chờ phê duyệt</p>
+                    </div>
+                    <div class="profile-detail">
+                        <div class="info-row">
+                            <h4>Số điện thoại</h4>
+                            <p>0912482277</p>
+                        </div>
+                        <div class="info-row">
+                            <h4>Email</h4>
+                            <p>email@gmail.com</p>
+                        </div>
+                        <div class="info-row">
+                            <h4>Số lượng phòng</h4>
+                            <p>2</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="below-section">
+                <div class="info-row">
+                    <h4>Phòng</h4>
+                    <p>Twin BedRoom (TWN)</p>
+                </div>
+                <div class="info-row">
+                    <h4>Tình trạng</h4>
+                    <p>Đang cập nhập</p>
+                </div>
+                <div class="info-row">
+                    <h4>Ngày đặt</h4>
+                    <p>08/12/20242024</p>
+                </div>
+            </div>
+            <div class="action-section">
+                <button>Phê duyệt</button>
+                <button>Từ chối</button>
             </div>
         </div>
-
         <div class="card">
-            <img src="https://via.placeholder.com/80" alt="Profile">
-            <h3>Phạm Huỳnh Khải Nhân</h3>
-            <p><strong>Số điện thoại:</strong> 0839125984</p>
-            <p><strong>Email:</strong> nhanphk21@uef.edu.vn</p>
-            <p><strong>Số lượng phòng:</strong> 3</p>
-            <p><strong>Phòng:</strong> Triple Bedroom (TRPL)</p>
-            <p class="status"><strong>Tình trạng:</strong> Đang cập nhật</p>
-            <p><strong>Ngày đặt:</strong> 5/12/2024</p>
-            <div class="buttons">
-                <button class="approve">Phê duyệt</button>
-                <button class="reject">Từ chối</button>
+            <div class="above-section">
+                <div class="col-3">
+                    <div class="profile-img">
+                        <img src="https://via.placeholder.com/80" alt="Profile">
+                    </div>
+                </div>
+                <div class="col-7">
+                    <span class="edit-icon">
+                        <img>
+                    </span>
+                    <div class="profile-name">
+                        <H1>Nguyễn Sông Hương</H1>
+                        <p>Chờ phê duyệt</p>
+                    </div>
+                    <div class="profile-detail">
+                        <div class="info-row">
+                            <h4>Số điện thoại</h4>
+                            <p>0912482277</p>
+                        </div>
+                        <div class="info-row">
+                            <h4>Email</h4>
+                            <p>email@gmail.com</p>
+                        </div>
+                        <div class="info-row">
+                            <h4>Số lượng phòng</h4>
+                            <p>2</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="below-section">
+                <div class="info-row">
+                    <h4>Phòng</h4>
+                    <p>Twin BedRoom (TWN)</p>
+                </div>
+                <div class="info-row">
+                    <h4>Tình trạng</h4>
+                    <p>Đang cập nhập</p>
+                </div>
+                <div class="info-row">
+                    <h4>Ngày đặt</h4>
+                    <p>08/12/20242024</p>
+                </div>
+            </div>
+            <div class="action-section">
+                <button>Phê duyệt</button>
+                <button>Từ chối</button>
             </div>
         </div>
-
         <div class="card">
-            <img src="https://via.placeholder.com/80" alt="Profile">
-            <h3>Đinh Hữu Trường Sơn</h3>
-            <p><strong>Số điện thoại:</strong> 0966756839</p>
-            <p><strong>Email:</strong> sondht19@uef.edu.vn</p>
-            <p><strong>Số lượng phòng:</strong> 1</p>
-            <p><strong>Phòng:</strong> Twin Bedroom (TWN)</p>
-            <p class="status"><strong>Tình trạng:</strong> Đang cập nhật</p>
-            <p><strong>Ngày đặt:</strong> 3/12/2024</p>
-            <div class="buttons">
-                <button class="approve">Phê duyệt</button>
-                <button class="reject">Từ chối</button>
+            <div class="above-section">
+                <div class="col-3">
+                    <div class="profile-img">
+                        <img src="https://via.placeholder.com/80" alt="Profile">
+                    </div>
+                </div>
+                <div class="col-7">
+                    <span class="edit-icon">
+                        <img>
+                    </span>
+                    <div class="profile-name">
+                        <H1>Nguyễn Sông Hương</H1>
+                        <p>Chờ phê duyệt</p>
+                    </div>
+                    <div class="profile-detail">
+                        <div class="info-row">
+                            <h4>Số điện thoại</h4>
+                            <p>0912482277</p>
+                        </div>
+                        <div class="info-row">
+                            <h4>Email</h4>
+                            <p>email@gmail.com</p>
+                        </div>
+                        <div class="info-row">
+                            <h4>Số lượng phòng</h4>
+                            <p>2</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="below-section">
+                <div class="info-row">
+                    <h4>Phòng</h4>
+                    <p>Twin BedRoom (TWN)</p>
+                </div>
+                <div class="info-row">
+                    <h4>Tình trạng</h4>
+                    <p>Đang cập nhập</p>
+                </div>
+                <div class="info-row">
+                    <h4>Ngày đặt</h4>
+                    <p>08/12/20242024</p>
+                </div>
+            </div>
+            <div class="action-section">
+                <button>Phê duyệt</button>
+                <button>Từ chối</button>
+            </div>
+        </div>
+        <div class="card">
+            <div class="above-section">
+                <div class="col-3">
+                    <div class="profile-img">
+                        <img src="https://via.placeholder.com/80" alt="Profile">
+                    </div>
+                </div>
+                <div class="col-7">
+                    <span class="edit-icon">
+                        <img>
+                    </span>
+                    <div class="profile-name">
+                        <H1>Nguyễn Sông Hương</H1>
+                        <p>Chờ phê duyệt</p>
+                    </div>
+                    <div class="profile-detail">
+                        <div class="info-row">
+                            <h4>Số điện thoại</h4>
+                            <p>0912482277</p>
+                        </div>
+                        <div class="info-row">
+                            <h4>Email</h4>
+                            <p>email@gmail.com</p>
+                        </div>
+                        <div class="info-row">
+                            <h4>Số lượng phòng</h4>
+                            <p>2</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="below-section">
+                <div class="info-row">
+                    <h4>Phòng</h4>
+                    <p>Twin BedRoom (TWN)</p>
+                </div>
+                <div class="info-row">
+                    <h4>Tình trạng</h4>
+                    <p>Đang cập nhập</p>
+                </div>
+                <div class="info-row">
+                    <h4>Ngày đặt</h4>
+                    <p>08/12/20242024</p>
+                </div>
+            </div>
+            <div class="action-section">
+                <button>Phê duyệt</button>
+                <button>Từ chối</button>
             </div>
         </div>
     </div>

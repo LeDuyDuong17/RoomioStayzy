@@ -1,21 +1,21 @@
 package com.example.RoomioStayzy.services;
 
-
 import jakarta.mail.internet.MimeMessage;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 
 @Service
 public class EmailService {
+
     @Autowired
     private JavaMailSender mailSender;
 
-    public void sendHtmlEmail(String to, String subject, String ownerName, String username ,String comment, String time, String link) throws Exception {
+    public void sendHtmlEmail(String to, String subject, String ownerName, String username, String comment, String time, String link) throws Exception {
         MimeMessage mimeMessage = mailSender.createMimeMessage();
         MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, true);
+
         String body = "<html>" +
                 "<head>" +
                 "<style>" +
@@ -81,8 +81,7 @@ public class EmailService {
         helper.setTo(to);
         helper.setSubject(subject);
         helper.setText(body, true);
-        helper.setFrom("noreply@gmail.com");
-
+        helper.setFrom("roomstayzy@gmail.com"); // Match with your Gmail account
+        mailSender.send(mimeMessage);
     }
-
 }

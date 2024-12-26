@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,133 +7,134 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/css/house_add.css}" />
-    <style>
-
-    </style>
+    <link rel="stylesheet" th:href="@{/css/header.css}" />
+    <link rel="stylesheet" th:href="@{/css/footer.css}" />
 </head>
 <body>
-<div class="container">
-    <h1>Add New Housing</h1>
-    <form action="#" th:action="@{/house/add}" th:object="${housing}" method="post" enctype="multipart/form-data">
-        <div class="form-container">
+<div th:replace="fragments/header :: header"></div>
+<main>
+    <div class="container">
+        <h1 class="mb-4">Add New Housing</h1>
+        <form action="#" th:action="@{/house/add}" th:object="${housing}" method="post" enctype="multipart/form-data">
             <div class="row">
-                <!-- Image Section (Left Column) -->
-                <div class="col-md-3 image-section">
-                    <div>
+                <!-- Details Section (Left Column) -->
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
                         <label for="image">Upload Image</label>
                         <input type="file" id="image" name="image" accept="image/*" onchange="previewImage(event)" class="form-control">
+                        <img id="imagePreview" th:src="@{${housing.image_url}}" class="image-preview mt-2" alt="Image Preview">                    </div>
+
+                    <div class="form-group mb-3">
+                        <label for="name">Housing Name</label>
+                        <input type="text" id="name" th:field="*{name}" required class="form-control">
                     </div>
-                    <img id="imagePreview" class="image-preview" src="" alt="Image Preview">
+
+                    <div class="form-group mb-3">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" th:field="*{address}" required class="form-control">
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label for="contactPhone">Contact Phone</label>
+                        <input type="text" id="contactPhone" th:field="*{contactPhone}" required class="form-control">
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label for="price">Price</label>
+                        <input type="number" id="price" th:field="*{price}" required class="form-control">
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label for="description">Description</label>
+                        <textarea id="description" th:field="*{description}" rows="4" required class="form-control"></textarea>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="closeTime">Close Time</label>
+                        <input type="time" id="closeTime" th:field="*{closeTime}" class="form-control" required>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label for="houseType">House Type</label>
+                        <select id="houseType" name="houseType" th:field="*{houseType}" class="form-control" required>
+                            <option value="" disabled selected>Select House Type</option>
+                            <option value="STD">Standard (STD)</option>
+                            <option value="TWN">Twin (TWN)</option>
+                            <option value="TRPL">Triple (TRPL)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label for="houseAction">House Action</label>
+                        <select id="houseAction" name="houseAction" th:field="*{houseAction}" class="form-control" required>
+                            <option value="" disabled selected>Select House Action</option>
+                            <option value="FOR_RENT">For Rent</option>
+                            <option value="SALE">For Sale</option>
+                        </select>
+                    </div>
                 </div>
 
-                <!-- Details Section (Right Column) -->
-                <div class="col-md-7 form-right">
-                    <div class="row">
-                        <div class="col-md-12 form-group">
-                            <label for="name">Housing Name</label>
-                            <input type="text" id="name" th:field="*{name}" required class="form-control">
+                <!-- Facilities Section (Right Column) -->
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Facilities</label>
+                        <div id="facilitiesContainer" class="facility-row"></div>
+                        <div class="add-facility-container mt-3">
+                            <button type="button" class="btn btn-primary" onclick="addFacility()">Add Facility</button>
                         </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-12 form-group">
-                            <label for="address">Address</label>
-                            <input type="text" id="address" th:field="*{address}" required class="form-control">
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6 form-group">
-                            <label for="contactPhone">Contact Phone</label>
-                            <input type="text" id="contactPhone" th:field="*{contactPhone}" required class="form-control">
-                        </div>
-                        <div class="col-md-6 form-group">
-                            <label for="price">Price</label>
-                            <input type="number" id="price" th:field="*{price}" required class="form-control">
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Description Section -->
-            <div class="row">
-                <div class="col-md-12 form-group">
-                    <label for="description">Description</label>
-                    <textarea id="description" th:field="*{description}" rows="4" required class="form-control"></textarea>
-                </div>
-            </div>
-
-            <!-- House Type -->
-            <div class="form-group">
-                <label for="houseType">House Type</label>
-                <select id="houseType" name="houseType" th:field="*{houseType}" class="form-control" required>
-                    <option value="" disabled selected>Select House Type</option>
-                    <option value="STD">Standard (STD)</option>
-                    <option value="TWN">Twin (TWN)</option>
-                    <option value="TRPL">Triple (TRPL)</option>
-                </select>
-            </div>
-
-            <!-- House Action -->
-            <div class="form-group">
-                <label for="houseAction">House Action</label>
-                <select id="houseAction" name="houseAction" th:field="*{houseAction}" class="form-control" required>
-                    <option value="" disabled selected>Select House Action</option>
-                    <option value="FOR_RENT">For Rent</option>
-                    <option value="SALE">For Sale</option>
-                </select>
-            </div>
-
-            <!-- Facilities Section -->
-            <div class="form-right">
-                <div class="form-group">
-                    <label>Facilities</label>
-                    <div id="facilitiesContainer" class="facility-row"></div>
-                    <div class="add-facility-container">
-                        <button type="button" class="btn btn-primary" onclick="addFacility()">Add Facility</button>
                     </div>
                 </div>
             </div>
 
             <!-- Submit Button -->
-            <div class="form-group">
+            <div class="form-group mt-4">
                 <button type="submit" class="btn btn-success">Add Housing</button>
             </div>
-        </div>
-    </form>
-</div>
-
+        </form>
+    </div>
+</main>
+<div th:replace="fragments/footer :: footer"></div>
 <script>
     let facilityCount = 0;
 
     const defaultFacilities = [
-        {name: 'Bedroom', description: 'A cozy room for sleeping.', available: true},
-        {name: 'WC', description: 'Toilet and bathroom.', available: true},
-        {name: 'Area', description: 'The total area of the housing.', available: true}
+        {name: 'Bedroom', description: '1', available: true},
+        {name: 'WC', description: '1', available: true},
+        {name: 'Area', description: '200m', available: true}
     ];
 
-    function addFacility(name = "", description = "", available = false) {
-        facilityCount++;
-        const container = document.getElementById('facilitiesContainer');
-        const newFacility = document.createElement('div');
-        newFacility.classList.add('facility-item');
-        newFacility.innerHTML = `
-            <div class="form-group">
-                <label for="facilityName${facilityCount}">Facility Name</label>
-                <input type="text" name="facilities[${facilityCount}].name" id="facilityName${facilityCount}" placeholder="Facility Name" value="${name}" class="form-control" required>
+   function addFacility(name = "", description = "", available = false) {
+    facilityCount++;
+    const container = document.getElementById('facilitiesContainer');
+    const newFacility = document.createElement('div');
+    newFacility.classList.add('facility-item', 'row', 'mb-3');
+    newFacility.innerHTML = `
+        <div class="col-12">
+            <div class="row">
+                <div class="col-md-4 mb-2">
+                    <label for="facilityName${facilityCount}">Name</label>
+                    <input type="text" name="facilities[${facilityCount}].name" id="facilityName${facilityCount}" placeholder="Facility Name" value="${name}" class="form-control" required>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <label for="facilityDescription${facilityCount}">Description</label>
+                    <textarea name="facilities[${facilityCount}].description" id="facilityDescription${facilityCount}" placeholder="Description" class="form-control" required>${description}</textarea>
+                </div>
+                <div class="col-md-2 mb-2 d-flex align-items-center">
+                    <label for="facilityAvailable${facilityCount}" class="me-2"></label>
+                    <input type="checkbox" name="facilities[${facilityCount}].available" id="facilityAvailable${facilityCount}" ${available ? "checked" : ""}>
+                </div>
+              <div class="col-md-2">
+                    <div class="d-flex align-items-center justify-content-center button-center">
+                        <button type="button" class="btn btn-danger" onclick="removeFacility(this)">Remove</button>
+                    </div>
+               </div>
             </div>
-            <div class="form-group">
-                <label for="facilityDescription${facilityCount}">Description</label>
-                <textarea name="facilities[${facilityCount}].description" id="facilityDescription${facilityCount}" placeholder="Description" class="form-control" required>${description}</textarea>
-            </div>
-            <div class="form-group">
-                <label for="facilityAvailable${facilityCount}">Available</label>
-                <input type="checkbox" name="facilities[${facilityCount}].available" id="facilityAvailable${facilityCount}" ${available ? "checked" : ""}>
-            </div>
-            <button type="button" class="btn btn-danger" onclick="removeFacility(this)">Remove</button>
-        `;
-        container.appendChild(newFacility);
-    }
+        </div>
+    `;
+    container.appendChild(newFacility);
+}
+
+
+
 
     function removeFacility(button) {
         button.closest('.facility-item').remove();

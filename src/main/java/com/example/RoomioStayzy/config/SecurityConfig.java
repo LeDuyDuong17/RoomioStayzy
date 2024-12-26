@@ -1,6 +1,8 @@
 package com.example.RoomioStayzy.config;
 
 import com.example.RoomioStayzy.services.CustomUserDetailsService;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -11,21 +13,12 @@ import org.springframework.security.config.annotation.authentication.configurati
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
-import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.provisioning.JdbcUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
-
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationFailureHandler;
-
-import javax.sql.DataSource;
+import jakarta.servlet.Filter;
 
 @Configuration
 @EnableWebSecurity
@@ -48,7 +41,8 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable) // Bật lại nếu dùng form POST
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/login", "/register", "/css/**", "/img/**", "/js/**").permitAll()
-                        .requestMatchers("/admin/**").hasAuthority("ADMIN")
+                        .requestMatchers("/house/add", "/house/edit").hasAnyAuthority("ADMIN", "OWNER") // Restricted to ADMIN and OWNER
+                        .requestMatchers("/house/detail").authenticated() // All authenticated users can access                        .requestMatchers("/admin/**").hasAuthority("ADMIN")
                         .requestMatchers("/owner/**").hasAuthority("OWNER")
                         .requestMatchers("/student/**").hasAuthority("STUDENT")
 //                        .requestMatchers("/api/**").authenticated()
@@ -81,6 +75,11 @@ public class SecurityConfig {
 
         return http.build();
     }
+    @Bean(name = "customRoleRedirectFilter")
+    public Filter roleRedirectFilter() {
+        return new RoleRedirectFilter();
+    }
+
 
     @Bean
     public AuthenticationFailureHandler authenticationFailureHandler() {

@@ -38,13 +38,22 @@ public class HousingApi {
                 return ResponseEntity.notFound().build();
             }
             housing.setStatus(housingStatus);
-            Housing updatedHousing = housingService.saveHousing(housing);
+            Housing updatedHousing = housingService.updateStatus(housing);
             return new ResponseEntity<>(updatedHousing, HttpStatus.OK);
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(null); // Invalid status
         }
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteHousing(@PathVariable Long id) {
+        Housing housing = housingService.getHousingById(id);
+        if (housing == null) {
+            return ResponseEntity.notFound().build();
+        }
+        housingService.deleteHousing(id);
+        return ResponseEntity.noContent().build();
+    }
     @GetMapping("")
     public ResponseEntity<List<Housing>> getAllHousings() {
         List<Housing> housings = housingService.getAllHousings();

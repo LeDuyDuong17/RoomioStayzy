@@ -1,7 +1,10 @@
 package com.example.RoomioStayzy.controllers;
 
 import com.example.RoomioStayzy.entities.Housing;
+import com.example.RoomioStayzy.entities.User;
+import com.example.RoomioStayzy.services.FacilityService;
 import com.example.RoomioStayzy.services.HousingService;
+import com.example.RoomioStayzy.services.OwnerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -11,6 +14,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Controller
@@ -21,6 +25,11 @@ public class HousingController {
 
     @Autowired
     private HousingService housingService;
+
+    @Autowired
+    private  FacilityService facilityService;
+
+
 
     @GetMapping("add")
     public String showAddHousingForm(Model model) {
@@ -46,19 +55,7 @@ public class HousingController {
             return "error";
         }
     }
-    @GetMapping("/list")
-    public String listHousings(
-            @RequestParam(value = "address", required = false) String address,
-            @RequestParam(value = "status", required = false) Housing.Status status,
-            @RequestParam(value = "houseType", required = false) Housing.HouseType houseType,
-            Model model) {
-        List<Housing> housings = housingService.getHousingsByCriteria(address, status, houseType);
-        model.addAttribute("housings", housings);
-        model.addAttribute("address", address);
-        model.addAttribute("status", status);
-        model.addAttribute("houseType", houseType);
-        return "house/list";
-    }
+
 
     @GetMapping("/edit/{id}")
     public String showEditForm(@PathVariable Long id, Model model) {
@@ -67,20 +64,35 @@ public class HousingController {
             model.addAttribute("message", "Housing not found!");
             return "error";
         }
+
         model.addAttribute("housing", housing);
         return "house/edit";
     }
-    @PostMapping("/edit")
-    public String updateHousing(@ModelAttribute Housing housing, Model model) {
+    @PostMapping("/edit/{id}")
+    public String updateHousing(@PathVariable Long id, @ModelAttribute Housing housing,
+                                @RequestParam Long owner_id,
+                                Model model,
+                                @RequestParam(value = "image", required = false) MultipartFile image,
+                                @RequestParam String old_image) {
         try {
-            housingService.updateHousing(housing);
+            housing.setId(id);
+            if (image != null && !image.isEmpty()) {
+                String imagePath = saveImage(image);
+                housing.setImage_url(imagePath); // Set the new image URL
+            } else {
+                housing.setImage_url(old_image);
+            }
+            housingService.updateHousing(housing, owner_id);
             model.addAttribute("message", "Housing updated successfully!");
-            return "redirect:/house/list";
+            return "redirect:/owner"; // Redirect after successful update
         } catch (Exception e) {
             model.addAttribute("message", "Error updating Housing: " + e.getMessage());
-            return "error";
+            e.printStackTrace(); // Optionally log the error stack trace for debugging
+            return "error"; // Show error page
         }
     }
+
+
     @GetMapping("/delete/{id}")
     public String deleteHousing(@PathVariable Long id, Model model) {
         try {
@@ -92,6 +104,18 @@ public class HousingController {
             return "error";
         }
     }
+    @GetMapping("/detail/{id}")
+    public String showHousingDetails(@PathVariable Long id, Model model) {
+        Housing housing = housingService.getHousingById(id);
+        if (housing == null) {
+            model.addAttribute("message", "Housing not found!");
+            return "error";
+        }
+        model.addAttribute("housing", housing);
+        return "house/detail";
+    }
+
+
     private String saveImage(MultipartFile image) throws IOException {
         String uploadDir = System.getProperty("user.dir") + "/uploads/images/";
         File uploadDirPath = new File(uploadDir);

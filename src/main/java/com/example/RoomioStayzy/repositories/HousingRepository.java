@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface HousingRepository extends JpaRepository<Housing, Long> {
     List<Housing> findByAddressContainingAndStatusAndHouseType(String address, Housing.Status status, Housing.HouseType houseType);
@@ -25,5 +26,12 @@ public interface HousingRepository extends JpaRepository<Housing, Long> {
 
     List<Housing> findByOwnerId(Long ownerId);
 
+    @Query("SELECT h FROM Housing h LEFT JOIN FETCH h.facilities WHERE h.id = :id")
+    Optional<Housing> findByIdWithFacilities(Long id);
+
+    @Query("SELECT h FROM Housing h WHERE h.houseType = :houseType AND h.address LIKE %:address% AND h.status = :status ORDER BY h.createdAt DESC")
+    List<Housing> findByHouseTypeAndAddressLike(@Param("houseType") Housing.HouseType houseType,
+                                                @Param("address") String address,
+                                                @Param("status") Housing.Status status);
 
 }
