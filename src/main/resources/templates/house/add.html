@@ -22,8 +22,7 @@
                     <div class="form-group mb-3">
                         <label for="image">Upload Image</label>
                         <input type="file" id="image" name="image" accept="image/*" onchange="previewImage(event)" class="form-control">
-                        <img id="imagePreview" class="image-preview mt-2" src="" alt="Image Preview">
-                    </div>
+                        <img id="imagePreview" th:src="@{${housing.image_url}}" class="image-preview mt-2" alt="Image Preview">                    </div>
 
                     <div class="form-group mb-3">
                         <label for="name">Housing Name</label>
@@ -48,6 +47,10 @@
                     <div class="form-group mb-3">
                         <label for="description">Description</label>
                         <textarea id="description" th:field="*{description}" rows="4" required class="form-control"></textarea>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="closeTime">Close Time</label>
+                        <input type="time" id="closeTime" th:field="*{closeTime}" class="form-control" required>
                     </div>
 
                     <div class="form-group mb-3">
@@ -94,35 +97,44 @@
     let facilityCount = 0;
 
     const defaultFacilities = [
-        {name: 'Bedroom', description: 'A cozy room for sleeping.', available: true},
-        {name: 'WC', description: 'Toilet and bathroom.', available: true},
-        {name: 'Area', description: 'The total area of the housing.', available: true}
+        {name: 'Bedroom', description: '1', available: true},
+        {name: 'WC', description: '1', available: true},
+        {name: 'Area', description: '200m', available: true}
     ];
 
-    function addFacility(name = "", description = "", available = false) {
-        facilityCount++;
-        const container = document.getElementById('facilitiesContainer');
-        const newFacility = document.createElement('div');
-        newFacility.classList.add('facility-item', 'mb-3');
-        newFacility.innerHTML = `
-            <div class="form-group mb-2">
-                <label for="facilityName${facilityCount}">Name</label>
-                <input type="text" name="facilities[${facilityCount}].name" id="facilityName${facilityCount}" placeholder="Facility Name" value="${name}" class="form-control" required>
-            </div>
-            <div class="form-group mb-2">
-                <label class="label-description" for="facilityDescription${facilityCount}">Description</label>
-                <textarea name="facilities[${facilityCount}].description" id="facilityDescription${facilityCount}" placeholder="Description" class="form-control" required>${description}</textarea>
-            </div>
-            <div class="form-group mb-2">
-                <div class="available-checkbox">
-                    <label for="facilityAvailable${facilityCount}">Available</label>
+   function addFacility(name = "", description = "", available = false) {
+    facilityCount++;
+    const container = document.getElementById('facilitiesContainer');
+    const newFacility = document.createElement('div');
+    newFacility.classList.add('facility-item', 'row', 'mb-3');
+    newFacility.innerHTML = `
+        <div class="col-12">
+            <div class="row">
+                <div class="col-md-4 mb-2">
+                    <label for="facilityName${facilityCount}">Name</label>
+                    <input type="text" name="facilities[${facilityCount}].name" id="facilityName${facilityCount}" placeholder="Facility Name" value="${name}" class="form-control" required>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <label for="facilityDescription${facilityCount}">Description</label>
+                    <textarea name="facilities[${facilityCount}].description" id="facilityDescription${facilityCount}" placeholder="Description" class="form-control" required>${description}</textarea>
+                </div>
+                <div class="col-md-2 mb-2 d-flex align-items-center">
+                    <label for="facilityAvailable${facilityCount}" class="me-2"></label>
                     <input type="checkbox" name="facilities[${facilityCount}].available" id="facilityAvailable${facilityCount}" ${available ? "checked" : ""}>
                 </div>
+              <div class="col-md-2">
+                    <div class="d-flex align-items-center justify-content-center button-center">
+                        <button type="button" class="btn btn-danger" onclick="removeFacility(this)">Remove</button>
+                    </div>
+               </div>
             </div>
-            <button type="button" class="btn btn-danger" onclick="removeFacility(this)">Remove</button>
-        `;
-        container.appendChild(newFacility);
-    }
+        </div>
+    `;
+    container.appendChild(newFacility);
+}
+
+
+
 
     function removeFacility(button) {
         button.closest('.facility-item').remove();

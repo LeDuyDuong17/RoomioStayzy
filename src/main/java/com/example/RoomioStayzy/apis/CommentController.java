@@ -1,5 +1,6 @@
 package com.example.RoomioStayzy.apis;
 
+import com.example.RoomioStayzy.DTO.CommentDTO;
 import com.example.RoomioStayzy.entities.Comment;
 import com.example.RoomioStayzy.services.CommentService;
 import org.springframework.http.HttpStatus;
@@ -21,7 +22,7 @@ public class CommentController {
 
     // Create a new comment
     @PostMapping
-    public ResponseEntity<Comment> createComment(@RequestBody Comment comment) {
+    public ResponseEntity<Comment> createComment(@RequestBody CommentDTO comment) throws Exception {
         Comment savedComment = commentService.saveComment(comment);
         return new ResponseEntity<>(savedComment, HttpStatus.CREATED);
     }
@@ -42,11 +43,11 @@ public class CommentController {
 
     // Update a comment by ID
     @PutMapping("/{id}")
-    public ResponseEntity<Comment> updateComment(@PathVariable Long id, @RequestBody Comment updatedComment) {
+    public ResponseEntity<Comment> updateComment(@PathVariable Long id, @RequestBody Comment updatedComment) throws Exception {
         Optional<Comment> existingComment = commentService.getCommentById(id);
         if (existingComment.isPresent()) {
             updatedComment.setId(id);
-            Comment savedComment = commentService.saveComment(updatedComment);
+            Comment savedComment = commentService.updateComment(updatedComment);
             return new ResponseEntity<>(savedComment, HttpStatus.OK);
         } else {
             return ResponseEntity.notFound().build();

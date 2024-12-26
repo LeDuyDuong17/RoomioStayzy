@@ -26,6 +26,7 @@ public class HousingService {
     private  final UserRepository userRepository;
 
 
+
     public HousingService(HousingRepository housingRepository, FacilityRepository facilityRepository, UserRepository userRepository) {
         this.housingRepository = housingRepository;
         this.userRepository = userRepository;
@@ -44,8 +45,9 @@ public class HousingService {
     public List<Housing> getAllHousings() {
         return housingRepository.findAll();
     }
-
-
+    public Housing updateStatus(Housing housing){
+        return  housingRepository.save(housing);
+    }
     public List<Housing> getAllHousingByOwner(){
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication != null && authentication.getPrincipal() instanceof UserDetails) {
@@ -59,6 +61,14 @@ public class HousingService {
     public  List<Housing> getHousingsByStatus(Housing.Status status){
         return housingRepository.findByStatusOrderByCreatedAtDesc(status);
     }
+    public List<Housing> getHousingByTypeAndAddress(String roomCode, String area, Housing.Status status) {
+        if (!roomCode.isEmpty() ) {
+            return housingRepository.findByHouseTypeAndAddressLike(Housing.HouseType.valueOf(roomCode), area, status);
+        } else {
+            return housingRepository.findByHouseTypeAndAddressLike(null, area, status);
+        }
+    }
+
     public List<Housing> getHousingsByCriteria(String address, Housing.Status status, Housing.HouseType houseType) {
         if (address != null && status != null && houseType != null) {
             return housingRepository.findByAddressContainingAndStatusAndHouseType(address, status, houseType);
@@ -79,7 +89,7 @@ public class HousingService {
         }
     }
     public Housing getHousingById(Long id) {
-        Optional<Housing> housing = housingRepository.findById(id);
+        Optional<Housing> housing = housingRepository.findByIdWithFacilities(id);
         if (housing.isPresent()) {
             return housing.get();
         } else {
@@ -103,7 +113,12 @@ public class HousingService {
         }
         housingRepository.save(housing);
     }
-    public void updateHousing(Housing housing){
+    public void updateHousing(Housing housing, Long owner_id){
+        Optional<User> owner = userRepository.findById(owner_id);
+        housing.setOwner(owner.orElse(null));
+        for (Facility facility : housing.getFacilities()) {
+            facility.setHousing(housing);
+        }
         housingRepository.save(housing);
     }
     public void deleteHousing(Long id){

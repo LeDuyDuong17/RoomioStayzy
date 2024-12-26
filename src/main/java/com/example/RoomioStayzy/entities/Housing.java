@@ -6,6 +6,7 @@ import lombok.Data;
 
 import java.text.DecimalFormat;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -240,10 +241,14 @@ public class Housing {
         DecimalFormat formatter = new DecimalFormat("#,###");
         return formatter.format(this.price) + " VND";
     }
+
     public enum Status {
         PENDING, APPROVED, DISAPPROVED
     }
-
+    public String formatDate() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        return this.createdAt.format(formatter);
+    }
     public enum HouseType {
         STD,
         TWN,

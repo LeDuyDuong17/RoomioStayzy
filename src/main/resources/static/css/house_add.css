@@ -111,10 +111,39 @@ h1 {
     margin-top: 10px;
 }
 
-.add-facility-container {
-    margin-top: 20px;
-    text-align: right;
+#facilitiesContainer {
+    max-height: 500px; /* Chiều cao tối đa của container */
+    overflow-y: auto; /* Cuộn dọc khi nội dung vượt quá */
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #f9f9f9;
 }
+
+.facility-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #ddd; /* Ngăn cách các item */
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.facility-item:last-child {
+    border-bottom: none; /* Xóa đường viền dưới của item cuối */
+}
+
+.facility-item button {
+    white-space: nowrap;
+}
+.button-center {
+    display: flex;
+    align-items: center; /* Căn giữa theo trục dọc */
+    justify-content: center; /* Căn giữa theo trục ngang */
+    height: 100%; /* Đảm bảo chiếm toàn bộ chiều cao của cột */
+}
+
+
 label{
    font-weight:600;
 }
