@@ -23,13 +23,14 @@
             <div class="above-section">
                 <div class="col-3">
                     <div class="profile-img">
-                        <img th:src="@{${house.image_url}}" alt="Profile">
+<!--                        <img th:src="@{${house.image_url}}" alt="Profile">-->
+                        <img src="./img/cat.png" alt="Profile">
                     </div>
                 </div>
                 <div class="col-7">
                  <span class="edit-icon">
                         <a th:href="@{/house/edit/{id}(id=${house.id})}">
-                            <img src="./img/edit.svg" alt="Edit Icon">
+                            <img src="./img/edit-icon.svg" alt="Edit Icon">
                         </a>
                     </span>
 
