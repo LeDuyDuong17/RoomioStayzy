@@ -34,9 +34,29 @@ body {
     border: 1px solid #ddd;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    max-width: 400px;
-    width: calc(50% - 20px);
+    width: 350px;
     padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+/* Updated Image Styles */
+.profile-img img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* General Image Fix for Card Images */
+.card .profile-img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin-bottom: 10px;
 }
 
 /* Above Section */
@@ -51,22 +71,33 @@ body {
 }
 
 .col-7 {
-        position: relative;
-        flex: 7;
-    }
+    position: relative;
+    flex: 7;
+}
 
-.edit-icon{
-        position: relative;
-        right: 0;
-    }
+.edit-icon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    transition: transform 0.3s ease;
+
+}
+
+.edit-icon:hover {
+    transform: scale(1.1);
+}
 .profile-wrapper{
         margin-top: 40px;
     }
 
+.profile-img{
+    padding: 15px 15px 0px 0px;
+
+}
 .profile-img img {
     width: 100px;
     height: 100px;
-    border-radius: 50%;
+    border-radius: 20%;
     object-fit: cover;
 }
 

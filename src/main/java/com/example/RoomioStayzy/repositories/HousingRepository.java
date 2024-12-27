@@ -33,5 +33,6 @@ public interface HousingRepository extends JpaRepository<Housing, Long> {
     List<Housing> findByHouseTypeAndAddressLike(@Param("houseType") Housing.HouseType houseType,
                                                 @Param("address") String address,
                                                 @Param("status") Housing.Status status);
-
+    @Query("SELECT h FROM Housing h ORDER BY h.createdAt DESC")
+    List<Housing> getAllHouses();
 }
