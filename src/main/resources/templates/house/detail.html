@@ -22,17 +22,17 @@
                 <h2 th:text="${housing.getFormattedPrice()}"></h2>
             </div>
             <div class="detail">
-                <label for="location" class="detail-label">Location:</label>
+                <label th:for="location" class="detail-label">Địa chỉ:</label>
                 <p th:text="${housing.address}"></p>
             </div>
 
             <div class="detail">
-                <label for="contact" class="detail-label">Contact:</label>
+                <label th:for="contact" class="detail-label">Liện hệ:</label>
                 <p th:text="${housing.contactPhone}"></p>
             </div>
 
             <div class="detail">
-                <label for="hours" class="detail-label">Hours:</label>
+                <label th:for="hours" class="detail-label">Thời gian đóng cửa:</label>
                 <p th:text="${housing.closeTime}"></p>
             </div>
             <div class="main-description">
@@ -56,15 +56,12 @@
                 </div>
 
             </div>
-            <!-- Only display feedback section if the user is an "owner" -->
-            <!-- Display user's roles -->
             <div th:if="${#authentication.principal.authorities[0].toString() == 'OWNER'}">
                 <div class="feedback-list">
                     <div class="comment-item" th:each="comment : ${housing.comments}">
                         <h4 class="username" th:text="${comment.student.username}"></h4>
                         <p th:text="${comment.getFormattedCreatedAt()}"></p>
                         <p class="comment-content" th:text="${comment.content}"></p>
-
                     </div>
                 </div>
             </div>

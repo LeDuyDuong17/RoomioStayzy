@@ -6,7 +6,7 @@ public class UserDTO {
     private String phone;
     private String password;
     private String confirmPassword;
-    private String role;  // OWNER or STUDENT
+    private String role;
 
     public String getUsername() {
         return username;

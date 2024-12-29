@@ -36,7 +36,6 @@ public class AuthController {
         model.addAttribute("user", new UserDTO());
         return "auth/login";
     }
-
     @PostMapping("/login")
     public String loginUser(@RequestParam String username,
                             @RequestParam String password,
@@ -44,8 +43,6 @@ public class AuthController {
                             Model model) {
        return "auth/login";
     }
-
-
     @PostMapping("/register")
     public String registerUser(@ModelAttribute UserDTO form, Model model) {
         System.out.println("Here");
@@ -57,21 +54,17 @@ public class AuthController {
         }
 
         String encodedPassword = passwordEncoder.encode(form.getPassword());
-
         User user = new User();
         user.setUsername(form.getUsername());
         user.setEmail(form.getEmail());
         user.setPhone(form.getPhone());
         user.setPassword(encodedPassword);
-
         if ("OWNER".equalsIgnoreCase(form.getRole())) {
             user.setRole(User.Role.OWNER);
         } else {
             user.setRole(User.Role.STUDENT);
         }
-
         userRepository.save(user);
-
         return "redirect:/login"; // Redirect to login page
     }
 

@@ -85,11 +85,11 @@ public class HousingController {
             }
             housingService.updateHousing(housing, owner_id);
             model.addAttribute("message", "Housing updated successfully!");
-            return "redirect:/owner"; // Redirect after successful update
+            return "redirect:/";
         } catch (Exception e) {
             model.addAttribute("message", "Error updating Housing: " + e.getMessage());
-            e.printStackTrace(); // Optionally log the error stack trace for debugging
-            return "error"; // Show error page
+            e.printStackTrace();
+            return "error";
         }
     }
 
@@ -126,7 +126,7 @@ public class HousingController {
         String uploadDir = System.getProperty("user.dir") + "/uploads/images/";
         File uploadDirPath = new File(uploadDir);
         if (!uploadDirPath.exists()) {
-            uploadDirPath.mkdirs(); // Tạo thư mục nếu chưa tồn tại
+            uploadDirPath.mkdirs();
         }
         String imageName = UUID.randomUUID() + "_" + image.getOriginalFilename();
         File imageFile = new File(uploadDir + imageName);

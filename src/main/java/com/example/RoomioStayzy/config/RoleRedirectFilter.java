@@ -22,7 +22,6 @@ public class RoleRedirectFilter implements Filter {
         HttpServletRequest httpRequest = (HttpServletRequest) request;
         HttpServletResponse httpResponse = (HttpServletResponse) response;
 
-        // Check if the request is for "/"
         if (httpRequest.getRequestURI().equals("/")) {
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
             if (authentication != null && authentication.isAuthenticated()) {
@@ -42,8 +41,6 @@ public class RoleRedirectFilter implements Filter {
                 return;
             }
         }
-
-        // Continue the filter chain for all other requests
         chain.doFilter(request, response);
     }
 }

@@ -21,13 +21,12 @@ public class HomeController {
         List<Housing> housingList;
         if (roomCode != null || area != null) {
             assert roomCode != null;
-            housingList= housingService.getAllHousings();
-//            housingList = housingService.getHousingByTypeAndAddress(roomCode, area, Housing.Status.APPROVED);
+//            housingList= housingService.getAllHousings();
+            housingList = housingService.getHousingByTypeAndAddress(roomCode, area, Housing.Status.APPROVED);
         } else {
-            housingList= housingService.getAllHousings();
-//            housingList = housingService.getHousingsByStatus(Housing.Status.APPROVED);
+//            housingList= housingService.getAllHousings();
+            housingList = housingService.getHousingsByStatus(Housing.Status.APPROVED);
         }
-        System.out.println("houses: " + housingList);
         model.addAttribute("houses", housingList);
         return "user/homepage";
     }
