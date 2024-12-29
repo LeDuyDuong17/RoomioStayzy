@@ -16,6 +16,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.Base64;
 
 @Controller
 @RequestMapping("/house/")
@@ -112,6 +113,11 @@ public class HousingController {
             return "error";
         }
         model.addAttribute("housing", housing);
+        String locationString = housing.getLatitude() + ", " + housing.getLongitude();
+        System.out.println("Asdf "+ locationString);
+        String base64EncodedLocation = Base64.getEncoder().encodeToString(locationString.getBytes());
+        System.out.println("Asdf "+ base64EncodedLocation);
+        model.addAttribute("base64",base64EncodedLocation);
         return "house/detail";
     }
 

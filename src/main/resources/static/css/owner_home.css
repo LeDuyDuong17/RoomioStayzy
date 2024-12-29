@@ -260,3 +260,13 @@
     color: #333;
     margin-right: 10px;
 }
+.google-map {
+     position: relative;
+}
+
+.google-map iframe {
+     position: absolute;
+    width:370px;
+    height:370px;
+    border-radius:2%;
+}
