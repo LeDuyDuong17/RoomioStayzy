@@ -20,10 +20,6 @@ public class OwnerController {
         model.addAttribute("housings", housingList);
         return "owner/index";
     }
-    @GetMapping("/detail")
-        public String owner() {
-        return "owner/owner_detail";
-    }
     @GetMapping("/home")
     public String homepage() {
         return "owner/home";

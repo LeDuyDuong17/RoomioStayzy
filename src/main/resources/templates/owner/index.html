@@ -38,15 +38,15 @@
                 <td>
                     <img th:src="@{${housing.image_url}}" alt="Image of ${housing.name}">
                 </td>
-
-                <td th:text="${housing.name}">Phòng Twin BedRoom (TWN)</td>
+                <td>
+                    <a th:href="@{/house/detail/{id}(id=${housing.id})}" th:text="${housing.name}"></a>
+                </td>
                 <td th:text="${housing.getFormattedPrice()}">4,000,000 VND/ Tháng</td>
                 <td th:text="${#strings.toString(housing.houseType)}">House Type</td>
                 <td th:text="${#strings.toString(housing.status)}">House Type</td>
                 <td th:text="${#strings.toString(housing.houseAction)}">House Type</td>
                 <td>
                     <a th:href="@{/house/edit/{id}(id=${housing.id})}" class="btn-edit">Sửa</a>
-                    <a th:href="@{/house/detail/{id}(id=${housing.id})}" class="btn-detail">Chi tiết</a>
                     <button th:data-id="${housing.id}" class="btn-delete" onclick="openDeleteModal(this)">Xóa</button>
                     <div th:if="${#strings.toString(housing.status) == 'DISAPPROVED'}">
                         <button th:data-id="${housing.id}" class="btn-resend" onclick="updateHousingStatus(this, 'PENDING')">Gửi lại</button>

@@ -34,6 +34,10 @@ public class AdminController {
         model.addAttribute("housingList", housingList);
         return "admin/index";
     }
+    @GetMapping("/home")
+    public String homepage() {
+        return "admin/home";
+    }
 
 
 }

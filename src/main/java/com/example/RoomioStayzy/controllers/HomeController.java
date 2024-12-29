@@ -21,8 +21,10 @@ public class HomeController {
         List<Housing> housingList;
         if (roomCode != null || area != null) {
             assert roomCode != null;
+//            housingList= housingService.getAllHousings();
             housingList = housingService.getHousingByTypeAndAddress(roomCode, area, Housing.Status.APPROVED);
         } else {
+//            housingList= housingService.getAllHousings();
             housingList = housingService.getHousingsByStatus(Housing.Status.APPROVED);
         }
         model.addAttribute("houses", housingList);

@@ -45,6 +45,7 @@ public class SecurityConfig {
                         .requestMatchers("/house/detail").authenticated() // All authenticated users can access                        .requestMatchers("/admin/**").hasAuthority("ADMIN")
                         .requestMatchers("/owner/**").hasAuthority("OWNER")
                         .requestMatchers("/student/**").hasAuthority("STUDENT")
+                        .requestMatchers("/admin/**").hasAuthority("ADMIN")
 //                        .requestMatchers("/api/**").authenticated()
                         .anyRequest().authenticated()
                 )
