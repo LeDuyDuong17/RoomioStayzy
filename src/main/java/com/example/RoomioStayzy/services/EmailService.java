@@ -81,7 +81,7 @@ public class EmailService {
         helper.setTo(to);
         helper.setSubject(subject);
         helper.setText(body, true);
-        helper.setFrom("lephuc.ht2003@gmail.com");
+        helper.setFrom("vhquynh0802@gmail.com");
         mailSender.send(mimeMessage);
     }
 }

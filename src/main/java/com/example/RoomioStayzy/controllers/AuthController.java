@@ -19,7 +19,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @Controller
 public class AuthController {
 
-
+    // Khai báo
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
@@ -31,6 +31,7 @@ public class AuthController {
 
     }
 
+    //login để xử lý logic đăng nhập
     @GetMapping("/login")
     public String showLoginForm(Model model) {
         model.addAttribute("user", new UserDTO());
@@ -43,17 +44,24 @@ public class AuthController {
                             Model model) {
        return "auth/login";
     }
+    //register để xử lý đăng ký tài khoản
     @PostMapping("/register")
     public String registerUser(@ModelAttribute UserDTO form, Model model) {
         System.out.println("Here");
+
+        // Kiểm tra mật khẩu và xác nhận mật khẩu có trùng khớp hay không
         if (!form.getPassword().equals(form.getConfirmPassword())) {
             model.addAttribute("confirmPassword", "Passwords do not match.");
         }
+
+        // Kiểm tra username trong database
         if (userRepository.findByUsername(form.getUsername()) == null) {
             model.addAttribute("username",  "Username is already taken.");
         }
 
         String encodedPassword = passwordEncoder.encode(form.getPassword());
+
+        // Tạo đối tượng User để lưu vào database
         User user = new User();
         user.setUsername(form.getUsername());
         user.setEmail(form.getEmail());
@@ -65,9 +73,12 @@ public class AuthController {
             user.setRole(User.Role.STUDENT);
         }
         userRepository.save(user);
-        return "redirect:/login"; // Redirect to login page
+
+
+        return "redirect:/login"; // Chuyển hướng về trang login sau khi đăng ký thành công
     }
 
+    // logout để xử lý đăng xuất
     @PostMapping("/logout")
     public String logout() {
         SecurityContextHolder.clearContext();

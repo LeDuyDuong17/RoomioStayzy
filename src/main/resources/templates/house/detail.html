@@ -59,7 +59,7 @@
             <div th:if="${#authentication.principal.authorities[0].toString() == 'OWNER'}">
                 <div class="feedback-list">
                     <div class="comment-item" th:each="comment : ${housing.comments}">
-                        <h4 class="username" th:text="${comment.student.username}"></h4>
+                        <h4 class="username" th:text="${comme  fnt.student.username}"></h4>
                         <p th:text="${comment.getFormattedCreatedAt()}"></p>
                         <p class="comment-content" th:text="${comment.content}"></p>
                     </div>
